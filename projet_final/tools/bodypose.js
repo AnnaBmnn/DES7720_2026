@@ -59,6 +59,8 @@ async function detectPose() {
   if (!isRunning) return;
   if (video.readyState === 4) {
     // On ne dessine plus la vidéo mais un fond sur le canavs
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
     // ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
     try {
       const poses = await detector.estimatePoses(video);
@@ -78,14 +80,14 @@ function drawPoses(poses) {
         // Draw keypoints
         for (const keypoint of pose.keypoints) {
             if (keypoint.score > 0.3) {
-                // ctx.beginPath();
-                // ctx.arc(keypoint.x, keypoint.y, 5, 0, 2 * Math.PI);
-                // ctx.fillStyle = 'red';
-                // ctx.fill();
+                ctx.beginPath();
+                ctx.arc(keypoint.x, keypoint.y, 5, 0, 2 * Math.PI);
+                ctx.fillStyle = 'green';
+                ctx.fill();
 
                 // Optionally draw keypoint name
-                ctx.fillStyle = 'white';
-                //ctx.fillText(keypoint.name, keypoint.x + 10, keypoint.y + 5);
+                ctx.fillStyle = 'green';
+                ctx.fillText(keypoint.name, keypoint.x + 10, keypoint.y + 5);
             }
         }
 

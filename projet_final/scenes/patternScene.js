@@ -9,8 +9,8 @@ let map;
 
 export function createScene(scene) {
 
-  // const bodyCanvas = createBody(); 
-  const bodyCanvas = createObjectDetection(); 
+  const bodyCanvas = createBody(); 
+  // const bodyCanvas = createObjectDetection(); 
 
   // let bodyCanvas;   
   const map = new THREE.CanvasTexture(bodyCanvas);
