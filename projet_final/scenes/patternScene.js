@@ -139,8 +139,8 @@ export function createScene(scene) {
         float color = phone > 0.0 ? (rayure * -1.0 + 1.0) : rayure;
         color = people > 0.0 ? (color * -1.0 + 1.0) : color;
         vec3 colors = vec3(color + bodyTexture.xyz * 0.0);
-        gl_FragColor = vec4(colors,1.0);
-
+        color = pattern * people;
+        gl_FragColor = vec4(vec3(color),1.0);
       }
 
     `

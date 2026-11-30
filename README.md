@@ -118,4 +118,3 @@ Se remettre en question
 Travailler sur le principe de friction : Non-Positif (frustration) 
 Interaction : 
 
-Frustration vient osuvent des attentes que l'on a

@@ -62,7 +62,7 @@ async function detectAndDraw() {
 
 function drawPredictions(predictions) {
 
-  //ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
   //ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
   predictions.forEach((prediction) => {
     console.log(prediction.class)
