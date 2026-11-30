@@ -67,7 +67,7 @@ Utiliser ml5 object détection pour détecter les téléphones. Plus il y a de t
 <br> La discussion avec un ami me fait réaliser que la fraction est plus grande lorsque que l'on part d'une interface avec un fonctionnement que l'on connait, vis à vis duquel on a des attentes.
 
 
-## Suite des tests
+### Suite des tests
 J'ai mis en place les textures passer en uniforms dans le shader. C'est nice mais je pense qu'il faudrait mieux que je donne les points du corps pour orienter la déformation.
 <img src="./assets/img/20261123_01.png"  height="500" ></img>
 
@@ -98,3 +98,24 @@ Dans les tests on remarque aussi que le test jump, il faudra encore laisser un d
 J'ai mis en place le mask avec un channel de ouleur pour les objets et un channel pour les pour les persons. Cela fonctionne techniquement mais la détection du téléphone n'est pas vraiment satisfaisante. Il faudrait réflechir à détecter autre chose (des verres ?) ou changer d'idée 
 
 <video src="./assets/video/20261126/02.mp4"  height="500" controls></video>
+
+## 30/11/2026
+
+Liste d'idée en vrac
+
+Chorégraphie du consentement 
+Instagram qui devaient f(l)ou 
+Scroll qui dérive 
+Rapport au temps et Google agenda 
+Ia et travailleur du click 
+Feed-back : avoir des retours et effet visuel 
+To do liste infini 
+Onglet infini, la personne que l’on veut devenir et ballade permis les onglets  
+Besoin de performer 
+Se remettre en question
+
+
+Travailler sur le principe de friction : Non-Positif (frustration) 
+Interaction : 
+
+Frustration vient osuvent des attentes que l'on a
