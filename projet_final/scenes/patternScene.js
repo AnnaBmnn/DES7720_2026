@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import { createBody } from "../tools/bodypose.js";
+import { init } from "../tools/screenCapture.js";
 import { createObjectDetection } from "../tools/objectDetection.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
@@ -8,7 +9,7 @@ let bodyCanvas ;
 let map;
 
 export function createScene(scene) {
-
+  init();
   const bodyCanvas = createBody(); 
   // const bodyCanvas = createObjectDetection(); 
 

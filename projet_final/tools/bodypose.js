@@ -31,7 +31,7 @@ async function loadModel() {
   detector?.dispose();
   detector = await poseDetection.createDetector(
     poseDetection.SupportedModels.MoveNet,
-    { modelType: poseDetection.movenet.modelType.SINGLEPOSE_LIGHTNING }
+    { modelType: poseDetection.movenet.modelType.MULTIPOSE_LIGHTNING }
   );
 }
 
@@ -59,10 +59,11 @@ async function detectPose() {
   if (!isRunning) return;
   if (video.readyState === 4) {
     // On ne dessine plus la vidéo mais un fond sur le canavs
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    // ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     // ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
     try {
+      console.log(detector)
       const poses = await detector.estimatePoses(video);
       drawPoses(poses);
     } catch (err) {

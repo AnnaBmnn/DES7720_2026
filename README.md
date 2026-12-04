@@ -118,3 +118,14 @@ Se remettre en question
 Travailler sur le principe de friction : Non-Positif (frustration) 
 Interaction : 
 
+Anti performance / le moins tu fais le plus c'est beau 
+
+## 04/12/2026
+
+Pour travailler sur la notion de feedback, j'ai récuéprer un code d'un autre repo,  qui permet de faire une capture d'écran de note écran et de la dessiner sur un canvas. Le code ciblé juste l'élement html canvas sans préciser lequel, il a donc selectionné celui qu'on utiliser pour dessiner le flow de la camera. En initalisant simplement le code, on a donc cet effet que je trouve interessant par le mix.
+
+<img src="./assets/img/20261204_01.png"  height="500" ></img>
+
+En tranmettant une capture de mon écran en direct on trouve un forme dans la forme, comme une fractale du bureau infini. Je trouve ç a exitant et j'ai hâte d'expemriementer après avor rpocrastiné toute la matinée.
+
+<video src="./assets/video/20261204/01.mp4"  height="500" controls></video>
