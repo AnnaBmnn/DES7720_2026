@@ -154,3 +154,12 @@ Pour faire ça
 
 ### test 1
 - Pour commencer à tester, on va utiliser la fonction [open](https://developer.mozilla.org/fr/docs/Web/API/Window/open)
+
+ça fonctionne bien. Je veux aussi penser au flow et à l'interface et la DA. Le bouton, la typo...
+
+#### FIN ?
+- Comment on finit ? Est-ce qu'il y a une interaction caché pour finir ? Après un certains nombre de popup ? quand on fait plus rien au bout d'un certain temps ? 
+
+TO DO
+- [ ] Dire qu'il faut choisir la window
+- [ ] Faire la DA

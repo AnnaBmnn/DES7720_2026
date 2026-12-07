@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { createBody } from "../tools/bodypose.js";
 import { init } from "../tools/screenCapture.js";
+import { initPopupHell } from "../tools/popupManager.js";
 import { createObjectDetection } from "../tools/objectDetection.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
@@ -9,32 +10,28 @@ let bodyCanvas ;
 let map;
 
 export function createScene(scene) {
+  // Init ialisation of the tools
   const captureCanvas = init();
   const bodyCanvas = createBody(); 
-  // const bodyCanvas = createObjectDetection(); 
 
-  // let bodyCanvas;   
+  initPopupHell();
+
+  // Create map for the canvas
   const map = new THREE.CanvasTexture(bodyCanvas);
   const mapCapture = new THREE.CanvasTexture(captureCanvas);
-  console.log(captureCanvas)
-  console.log(mapCapture)
   map.colorSpace = THREE.SRGBColorSpace;
   mapCapture.colorSpace = THREE.SRGBColorSpace;
 
-
+  // Set up scene with lights so tht we can sse someting
   const key = new THREE.DirectionalLight(0xffffff, 2.5);
   key.position.set(3, 5, 2);
   const fill = new THREE.DirectionalLight(0xffffff, 0.8);
   fill.position.set(-4, 2, -3);
   scene.add(new THREE.AmbientLight(0xffffff, 0.35), key, fill);
 
-
+  // Creat ebox geometry to apply the canvas texture
   const geometry = new THREE.BoxGeometry( 1, 1, 1, 30, 30, 30 );
-  const bodyMaterial = new THREE.MeshStandardMaterial({ 
-    map, 
-    roughness: 0.35, 
-    side: THREE.DoubleSide
-  });
+
   const material = new THREE.ShaderMaterial( {
     uniforms: {
       time: { value: 1.0 },
@@ -43,6 +40,7 @@ export function createScene(scene) {
       uCaptureTexture: { type: "t", value: mapCapture },
     },
     side: THREE.DoubleSide,
+    // Shader in the material 
     vertexShader: 
     `
       uniform float time;
@@ -172,7 +170,7 @@ export function createScene(scene) {
     // cube.rotation.x = phase * Math.PI * 2;
     material.uniforms.time.value = time
 
-    // Update the canva smaterial 
+    // Update the canvas material 
     map.needsUpdate = true; 
     mapCapture.needsUpdate = true; 
   };
