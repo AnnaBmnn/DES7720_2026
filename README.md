@@ -1,6 +1,6 @@
 # DES7720_2026
 
-[Lien vers le projet final]('https://annabmnn.github.io/DES7720_2026/projet_final/core/core.html')
+[Lien vers le projet final](https://annabmnn.github.io/DES7720_2026/projet_final/core/core.html)
 
 ## TO-DO LISTE
 - [ ]  Mettre sur une branche le code des shaders dans le dôme
@@ -129,3 +129,11 @@ Pour travailler sur la notion de feedback, j'ai récuéprer un code d'un autre r
 En tranmettant une capture de mon écran en direct on trouve un forme dans la forme, comme une fractale du bureau infini. Je trouve ç a exitant et j'ai hâte d'expemriementer après avor rpocrastiné toute la matinée.
 
 <video src="./assets/video/20261204/01.mp4"  height="500" controls></video>
+
+
+## 07/12/2026
+
+J'ai un effet fractale quand même cool, j'ai du mal à l'imaginer dans un dispositif trouver une interaction pertinente.
+
+
+<video src="./assets/video/20261207/01.mp4"  height="500" controls></video>

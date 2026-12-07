@@ -63,7 +63,6 @@ async function detectPose() {
 
     // ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
     try {
-      console.log(detector)
       const poses = await detector.estimatePoses(video);
       drawPoses(poses);
     } catch (err) {

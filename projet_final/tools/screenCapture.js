@@ -3,11 +3,12 @@ const videoBigElem = document.getElementById("videoBig");
 const logElem = document.getElementById("log");
 const startElem = document.getElementById("start");
 const stopElem = document.getElementById("stop");
-const canvas = document.querySelector("canvas");
-const ctx = canvas.getContext("2d");
 let index = 0;
+let canvas, ctx; 
 
 // Options for getDisplayMedia()
+const WIDTH = 640, HEIGHT = 480;
+
 
 const displayMediaOptions = {
   video: {
@@ -18,10 +19,16 @@ const displayMediaOptions = {
 
 // Set event listeners for the start and stop buttons
 export function init() {
-    startElem.addEventListener(
+  canvas = document.getElementById("canvasScreenCapture");
+  ctx = canvas.getContext("2d");
+
+  canvas.width = WIDTH;          // final size now, before three.js sees it
+  canvas.height = HEIGHT;
+  console.log(canvas)
+  startElem.addEventListener(
     "click",
     (evt) => {
-        startCapture();
+      startCapture();
     },
     false,
     );
@@ -29,25 +36,27 @@ export function init() {
     stopElem.addEventListener(
     "click",
     (evt) => {
-        stopCapture();
+      stopCapture();
     },
     false,
     );
+  return canvas;
+
 }
 
 
 async function startCapture() {
-    logElem.textContent = "";
-  
-    try {
-      videoBigElem.srcObject =
-      await navigator.mediaDevices.getDisplayMedia(displayMediaOptions);
-      videoElem.srcObject = videoBigElem.srcObject 
+  logElem.textContent = "";
 
-      dumpOptionsInfo();
-    } catch (err) {
-      console.error(err);
-    }
+  try {
+    videoBigElem.srcObject =
+    await navigator.mediaDevices.getDisplayMedia(displayMediaOptions);
+    videoElem.srcObject = videoBigElem.srcObject 
+
+    dumpOptionsInfo();
+  } catch (err) {
+    console.error(err);
+  }
 }
 
 function stopCapture(evt) {

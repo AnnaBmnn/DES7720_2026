@@ -9,13 +9,17 @@ let bodyCanvas ;
 let map;
 
 export function createScene(scene) {
-  init();
+  const captureCanvas = init();
   const bodyCanvas = createBody(); 
   // const bodyCanvas = createObjectDetection(); 
 
   // let bodyCanvas;   
   const map = new THREE.CanvasTexture(bodyCanvas);
+  const mapCapture = new THREE.CanvasTexture(captureCanvas);
+  console.log(captureCanvas)
+  console.log(mapCapture)
   map.colorSpace = THREE.SRGBColorSpace;
+  mapCapture.colorSpace = THREE.SRGBColorSpace;
 
 
   const key = new THREE.DirectionalLight(0xffffff, 2.5);
@@ -36,21 +40,25 @@ export function createScene(scene) {
       time: { value: 1.0 },
       resolution: { value: new THREE.Vector2() },
       uTexture: { type: "t", value: map },
+      uCaptureTexture: { type: "t", value: mapCapture },
     },
     side: THREE.DoubleSide,
     vertexShader: 
     `
       uniform float time;
       uniform sampler2D uTexture;
+      uniform sampler2D uCaptureTexture;
 
       varying vec2 vUv;
       varying vec4 vBodyTexture;
+      varying vec4 vCaptureTexture;
       varying float vTime;
 
       void main()
       {
           vec4 modelPosition = modelMatrix * vec4(position, 1.0);
           vBodyTexture = texture2D(uTexture, uv);
+          vCaptureTexture = texture2D(uCaptureTexture, uv);
 
           //modelPosition.z += vBodyTexture.g * 5.0 ;
           vec4 viewPosition = viewMatrix * modelPosition;
@@ -70,10 +78,12 @@ export function createScene(scene) {
     fragmentShader: `
       #define PI 3.1415926535897932384626433832795
       uniform sampler2D uTexture;
+      uniform sampler2D uCaptureTexture;
 
       varying vec2 vUv;
       varying float vTime;
       varying vec4 vBodyTexture;
+      varying vec4 vCaptureTexture;
 
       //  Classic Perlin 2D Noise 
       //  by Stefan Gustavson
@@ -132,6 +142,7 @@ export function createScene(scene) {
             vUv.y  + sin(vUv.x * 101.0 ) * 0.5 * cos(vUv.y * 5.0  + vTime * 2.1) + cnoise(vUv * 10.0) 
         );
         vec4 bodyTexture = texture2D(uTexture, vUv);
+        vec4 captureTexture = texture2D(uCaptureTexture, vUv);
         float pattern = wavedUv.y ;
         float phone = bodyTexture.x;
         float people = bodyTexture.y;
@@ -141,7 +152,7 @@ export function createScene(scene) {
         color = people > 0.0 ? (color * -1.0 + 1.0) : color;
         vec3 colors = vec3(color + bodyTexture.xyz * 0.0);
         color = pattern * people;
-        gl_FragColor = vec4(vec3(color),1.0);
+        gl_FragColor = vec4(vec3(captureTexture),1.0);
       }
 
     `
@@ -162,6 +173,7 @@ export function createScene(scene) {
 
     // Update the canva smaterial 
     map.needsUpdate = true; 
+    mapCapture.needsUpdate = true; 
   };
 }
 
