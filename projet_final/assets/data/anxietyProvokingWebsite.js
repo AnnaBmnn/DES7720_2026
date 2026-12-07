@@ -1,0 +1,15 @@
+const data = {
+  "websites": [
+    "https://cfspart-idp.impots.gouv.fr/",
+    "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/pr-portal.html",
+    "https://app.bnc.ca/dashboard",
+    "https://www.canada.ca/fr/agence-revenu/services/services-electroniques/services-ouverture-session-arc.html",
+    "https://www.revenuquebec.ca/fr/citoyens/mon-dossier-pour-les-citoyens/",
+    "https://saaq.gouv.qc.ca/prendre-un-rendez-vous",
+    "https://alumo.ca/",
+    "https://accweb.mouv.desjardins.com/identifiantunique/securite-garantie/authentification/auth/manuel",
+    "https://www.autoentrepreneur.urssaf.fr/services/espace-personnel/declarer-et-payer/echeances-en-cours/2240?echnb=1"
+  ]
+}
+
+export default data;
