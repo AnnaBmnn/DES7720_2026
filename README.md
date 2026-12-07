@@ -3,7 +3,7 @@
 [Lien vers le projet final](https://annabmnn.github.io/DES7720_2026/projet_final/core/core.html)
 
 ## TO-DO LISTE
-- [ ]  Mettre sur une branche le code des shaders dans le dôme
+- [x]   Mettre sur une branche le code des shaders dans le dôme
 
 
 ## 17/11/2026
@@ -137,3 +137,20 @@ J'ai un effet fractale quand même cool, j'ai du mal à l'imaginer dans un dispo
 
 
 <video src="./assets/video/20261207/01.mp4"  height="500" controls></video>
+
+En parlant, ce qui serait possible de faire c'est un jeu où il faut ensemble battre la to do list, ou les onglets à fermer. Voir les tâches commes les monstres, contrer la to do list.
+Ce qui est compliqué aussi c'est qu'il faut rester dans le même fenetre pour voir en même temps le résultat.
+
+### Ouverture infini de popup-up de site anxyiogène
+
+<img src="./assets/img/20261207_01.jpg"  height="500" ></img>
+
+Pour faire ça
+- Ouvrir une fenêtre en popup
+- détecter une click pour en ouvrir une quand on en a fermé une
+- recommencer
+- si ça marche pas, peut-être voir en créant une alerte avec une iframe qui ouvre le site 
+
+
+### test 1
+- Pour commencer à tester, on va utiliser la fonction [open](https://developer.mozilla.org/fr/docs/Web/API/Window/open)

@@ -152,6 +152,7 @@ export function createScene(scene) {
         color = people > 0.0 ? (color * -1.0 + 1.0) : color;
         vec3 colors = vec3(color + bodyTexture.xyz * 0.0);
         color = pattern * people;
+        color = captureTexture.x / people;
         gl_FragColor = vec4(vec3(captureTexture),1.0);
       }
 
