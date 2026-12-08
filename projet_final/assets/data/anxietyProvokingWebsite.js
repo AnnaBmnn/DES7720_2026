@@ -11,7 +11,7 @@ const data = {
     "https://accweb.mouv.desjardins.com/identifiantunique/securite-garantie/authentification/auth/manuel",
     "https://www.autoentrepreneur.urssaf.fr/services/espace-personnel/declarer-et-payer/echeances-en-cours/2240?echnb=1"
   ],
-  "distraction": [
+  "distractions": [
     "https://www.youtube.com/embed/KPcW2tLj6W0?si=VPaPRsQV5WGU9sh2"
   ]
 }
