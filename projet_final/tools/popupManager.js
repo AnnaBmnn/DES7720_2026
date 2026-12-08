@@ -27,12 +27,20 @@ function openWindow() {
     const windowFeatures = "left=100,top=100,width=320,height=320";
 
     // TO DO : randomize l'url 
-
-    windows.push(window.open(
-      websites[0],
-      "_popup",
-      windowFeatures,
-    ));
+    const w = window.open('about:blank', '', 'width=400,height=300,left=100,top=100');
+    if (w) {
+        w.document.write(`
+            <style>html,body{margin:0;height:100%}iframe{border:0;width:100%;height:100%}</style>
+            <iframe src="${ websites[0]}"></iframe>
+        `);
+        w.document.close();
+        windows.push(w);
+    }
+    // windows.push(window.open(
+    //   websites[0],
+    //   "_popup",
+    //   windowFeatures,
+    // ));
     console.log(windows)
 }
 
