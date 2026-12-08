@@ -2,6 +2,7 @@ import data from '../assets/data/anxietyProvokingWebsite.js';
 
 const startElem = document.getElementById("start");
 let websites;
+let windows = [];
 
 // Set event listeners for the start and stop buttons
 export function initPopupHell() {
@@ -13,9 +14,12 @@ export function initPopupHell() {
         // myObject.setVideo(event.detail.stream);
         window.setTimeout(()=>{
             openWindow()
-        // TO DO : increase the duration 
+            
+            requestAnimationFrame(animate);
+            // TO DO : the more window the faster
         }, 2000)
     });
+
 }
 
 function openWindow() {
@@ -23,9 +27,20 @@ function openWindow() {
     const windowFeatures = "left=100,top=100,width=320,height=320";
 
     // TO DO : randomize l'url 
-    window.open(
+
+    windows.push(window.open(
       websites[0],
       "_popup",
       windowFeatures,
-    );
+    ));
+    console.log(windows)
+}
+
+function animate() {
+    if(windows && windows.length > 0){
+        console.log('ICI')
+        windows[0].moveBy(1, 1)
+    }
+    requestAnimationFrame(animate);
+
 }
