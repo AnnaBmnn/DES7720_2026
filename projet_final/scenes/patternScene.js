@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { createBody } from "../tools/bodypose.js";
 import { init } from "../tools/screenCapture.js";
-import { initPopupHell } from "../tools/popupManager.js";
+import { initPopupHell } from "../tools/popupManagerGame.js";
 import { createObjectDetection } from "../tools/objectDetection.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 

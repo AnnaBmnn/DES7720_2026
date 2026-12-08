@@ -9,7 +9,9 @@ const data = {
     "https://saaq.gouv.qc.ca/prendre-un-rendez-vous",
     "https://alumo.ca/",
     "https://accweb.mouv.desjardins.com/identifiantunique/securite-garantie/authentification/auth/manuel",
-    "https://www.autoentrepreneur.urssaf.fr/services/espace-personnel/declarer-et-payer/echeances-en-cours/2240?echnb=1"
+    "https://www.autoentrepreneur.urssaf.fr/services/espace-personnel/declarer-et-payer/echeances-en-cours/2240?echnb=1",
+    "https://goodlocpermis.ca/",
+    "https://dpt-co.atlassian.net/jira/software/projects/C7/boards/548"
   ],
   "distractions": [
     "https://www.youtube.com/embed/KPcW2tLj6W0?si=VPaPRsQV5WGU9sh2",

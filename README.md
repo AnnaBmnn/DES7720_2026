@@ -178,3 +178,17 @@ J'ai fait le test avec plusieurs écran, mais ça devient vite buggy, peut-être
 - 5 : mouvement en spirale
 - 6 : mouvement en cercle
 - 7 : mouvement random 
+
+### Test : fermer une fenetre de tache avec une fenetre de distraction
+Pour cela, on pourrait peut-être guider la fenetre de distraction avec les flèches ? Laisser la fenetre arriver et esperer qu'elle se place dans le bon périmètre ?
+On ne peut pas focus la fentre de tache, à voir comment faire ?
+Peut-être qu'on pourrait faire un jeu de rebond : il faut placer des fenetres de disctration, puis lancer une fenetre de nous qui rebondi sur les distractions pour arriver jusqu'à la tâche, quand la fenetre est dans la tâche on a gagné, mettre un cerveau dans cette fenetre ? un gif du singe avec la timbale.
+
+<video src="./assets/video/20261207/02.mp4"  height="500" controls></video>
+
+J'ai fais un test pour avoir la fenetre qui avance vers la fenetre de tache, le problème c'est qu'on ne peut pas avoir les coordonnées en temps réel de la fenetre final.
+Prochaines étapes : 
+- ajouter les distractions
+- faire des niveaux
+- faire un gagner et perdu
+- faire la DA
