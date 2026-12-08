@@ -168,3 +168,13 @@ TO DO
 J'ai eu pleins d'idée avec les nouvelles fenetres mais j'arrive à un blocage : soit le site charge la fenetre mais je ne peux pas l'animer, ni vérifier si elle est encore visible ou non, soit je peux faire une iframe qui outre passe les problèmes de cross origin, mais beaucoup de site ne chargent pas.
 Je pourrais mettre une capture d'écran du site à la place, mais je ne sais pas si j'ai trop envie de ça. 
 Je pourrais faire 2 types de fenêtre : les statiques qui sont les tâches à faires, et les distractions qui sont les iframes.
+
+#### Test multiplication ecran
+J'ai fait le test avec plusieurs écran, mais ça devient vite buggy, peut-être le mouvement peut devenir de plus en plus compliqué
+- 1 : immobile
+- 2 : mouvement sur 1 axes
+- 3 : mouvement sur l'autre axe
+- 4 : mouvement sur 2 axes
+- 5 : mouvement en spirale
+- 6 : mouvement en cercle
+- 7 : mouvement random 

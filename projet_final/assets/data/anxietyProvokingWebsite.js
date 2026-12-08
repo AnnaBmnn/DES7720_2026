@@ -12,7 +12,15 @@ const data = {
     "https://www.autoentrepreneur.urssaf.fr/services/espace-personnel/declarer-et-payer/echeances-en-cours/2240?echnb=1"
   ],
   "distractions": [
-    "https://www.youtube.com/embed/KPcW2tLj6W0?si=VPaPRsQV5WGU9sh2"
+    "https://www.youtube.com/embed/KPcW2tLj6W0?si=VPaPRsQV5WGU9sh2",
+    "https://www.instagram.com/",
+    "https://fr.wikipedia.org/wiki/Astrolabe",
+    "https://www.facebook.com/messages/e2ee/t/24143114968606599",
+    "https://trcc.timrodenbroeker.de/creative-coding-with-ai-is-not-creative-coding/",
+    "https://www.transavia.com/accueil/fr-fr",
+    "https://cinemacinema.ca/fr/cinema-beaubien/films",
+    "https://www.nts.live/about",
+    "https://www.reddit.com/r/Canadiancitizenship/comments/1ybx0oc/why_do_citizenship_by_descent_applications_take/"
   ]
 }
 

@@ -5,6 +5,7 @@ let websites, distractions;
 let windowsCurrent = [];
 let windowsHistory = [];
 let indexWindow = 0
+let currentWindow
 
 // Set event listeners for the start and stop buttons
 export function initPopupHell() {
@@ -43,22 +44,29 @@ function openWindow() {
 }
 
 function createIframeWindow(
-    windowFeatures = "left=100,top=100,width=320,height=320"
 ){
-    // TO DO : randomize l'url 
+    const randomIndex = Math.floor(Math.random()*(distractions.length))
+    const randomTop = Math.floor(Math.random()*(window.innerHeight)) - 300
+    const randomLeft = Math.floor(Math.random()*(window.innerWidth)) - 300
+    const randomWidth = Math.floor(Math.random()*(window.innerWidth)) - 200
+    const randomHeight= Math.floor(Math.random()*(window.innerHeight)) - 200
+
+    const windowFeatures = `left=${randomLeft},top=${randomTop},width=${randomWidth},height=${randomHeight}`
+    console.log(windowFeatures)
     const newWindow = window.open('about:blank', '', windowFeatures);
     if (newWindow) {
+
         newWindow.document.write(`
             <style>html,body{margin:0;height:100%}iframe{border:0;width:100%;height:100%}</style>
-            <iframe src="${ distractions[0]}"></iframe>
+            <iframe src="${ distractions[randomIndex]}"></iframe>
         `);
         newWindow.document.close();
         newWindow.addEventListener('beforeunload', (newWindow) => {
-            console.log(newWindow)
-            console.log('La fenêtre va se fermer');
-
+            indexWindow += 1 
+            createIframeWindow()
         });
     }
+    currentWindow = newWindow
     windowsCurrent.push(newWindow);
 }
 
@@ -75,24 +83,29 @@ function createWindow(
 }
 
 function animate() {
-
     if(windowsCurrent && windowsCurrent.length > 0){
-        windowsCurrent[0].moveBy(1, 1)
-        for (let i = windowsCurrent.length - 1; i >= 0; i--) {
-            if(windowsCurrent[i].closed){
-                const windowRemoved = windowsCurrent.splice(i, 1);
-                windowsHistory.push(...windowRemoved);
-            }
-
-
+        if(indexWindow == 0){
+            currentWindow.moveBy(0, 0)
+        }else if(indexWindow == 1){
+            currentWindow.moveBy(1, 0)
+        } else if(indexWindow == 2){
+            currentWindow.moveBy(0, 1)
+        } else if(indexWindow == 3){
+            currentWindow.moveBy(1, 1)
         }
+        // for (let i = windowsCurrent.length - 1; i >= 0; i--) {
+        //     if(windowsCurrent[i].closed){
+        //         const windowRemoved = windowsCurrent.splice(i, 1);
+        //         windowsHistory.push(...windowRemoved);
+        //     }
+        // }
         // Si on a fermé toutes les fenetres, mais qu'il y en a déjà eu une de fermée
-        if(windowsCurrent.length == 0 && windowsHistory.length > 0){
-            console.log('toutes les fenetres sont fermé')
-            for(let i = 0; i < windowsHistory.length * 2; i++){
-                createIframeWindow()
-            }
-        }
+        // if(windowsCurrent.length == 0 && windowsHistory.length > 0){
+        //     console.log('toutes les fenetres sont fermé')
+        //     for(let i = 0; i < windowsHistory.length + 1; i++){
+        //         createIframeWindow()
+        //     }
+        // }
     }
     requestAnimationFrame(animate);
 
