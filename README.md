@@ -163,3 +163,8 @@ Pour faire ça
 TO DO
 - [ ] Dire qu'il faut choisir la window
 - [ ] Faire la DA
+
+### Question
+J'ai eu pleins d'idée avec les nouvelles fenetres mais j'arrive à un blocage : soit le site charge la fenetre mais je ne peux pas l'animer, ni vérifier si elle est encore visible ou non, soit je peux faire une iframe qui outre passe les problèmes de cross origin, mais beaucoup de site ne chargent pas.
+Je pourrais mettre une capture d'écran du site à la place, mais je ne sais pas si j'ai trop envie de ça. 
+Je pourrais faire 2 types de fenêtre : les statiques qui sont les tâches à faires, et les distractions qui sont les iframes.

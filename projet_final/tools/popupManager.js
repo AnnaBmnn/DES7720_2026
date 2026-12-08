@@ -51,14 +51,15 @@ function openWindow() {
 }
 
 function animate() {
-    if(windowsCurrent && windowsCurrent.length > 0){
-        const windowsClosed = windowsCurrent.filter(windowCurrent => windowCurrent.closed == true );
-        windowsHistory.push(...windowsClosed);
 
-        // Si on a fermé toutes les fenetres, mais qu'il y en a déjà eu une de fermée
-        if(windowsCurrent.length == 0 && windowsHistory.length > 0){
-            console.log('toutes les fenetres sont fermé')
-        }
+    if(windowsCurrent && windowsCurrent.length > 0){
+    //     const windowsClosed = windowsCurrent.filter(windowCurrent => windowCurrent.closed == true );
+    //     windowsHistory.push(...windowsClosed);
+
+    //     // Si on a fermé toutes les fenetres, mais qu'il y en a déjà eu une de fermée
+    //     if(windowsCurrent.length == 0 && windowsHistory.length > 0){
+    //         console.log('toutes les fenetres sont fermé')
+    //     }
     }
     requestAnimationFrame(animate);
 
