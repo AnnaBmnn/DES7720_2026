@@ -1,5 +1,6 @@
 const data = {
   "websites": [
+    "https://calendar.google.com/calendar/u/0/r",
     "https://cfspart-idp.impots.gouv.fr/",
     "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/pr-portal.html",
     "https://app.bnc.ca/dashboard",
