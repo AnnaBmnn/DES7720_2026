@@ -14,6 +14,7 @@ const data = {
     "https://dpt-co.atlassian.net/jira/software/projects/C7/boards/548"
   ],
   "distractions": [
+    "https://www.nova.fr/episode/la-chronique-d-aymeric-lompret-liberez-sarko-la-chronique-d-aymeric-lompret",
     "https://www.youtube.com/embed/KPcW2tLj6W0?si=VPaPRsQV5WGU9sh2",
     "https://www.instagram.com/",
     "https://fr.wikipedia.org/wiki/Astrolabe",
@@ -22,7 +23,7 @@ const data = {
     "https://www.transavia.com/accueil/fr-fr",
     "https://cinemacinema.ca/fr/cinema-beaubien/films",
     "https://www.nts.live/about",
-    "https://www.reddit.com/r/Canadiancitizenship/comments/1ybx0oc/why_do_citizenship_by_descent_applications_take/"
+    "https://www.youtube.com/watch?v=3sqwua2ffzQ"
   ]
 }
 

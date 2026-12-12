@@ -209,3 +209,11 @@ Questions
 
 <img src="./assets/img/20261212_01.png"  height="500" ></img>
 <img src="./assets/img/20261212_02.png"  height="500" ></img>
+
+
+TO DO
+- [ ] Le son
+- [ ] Les niveaux
+- [ ] Le on boarding
+- [ ] Interface compteur jeu
+- [ ] Clean l'interface du dome

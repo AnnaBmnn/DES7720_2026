@@ -5,24 +5,59 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
     <style>
+        @font-face {
+            font-family: "1440 Workshop";
+            src: url("../assets/fonts/1440_CCP.woff") format("woff");
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
         body {
             background: black;
             text-align: center;
             overflow: hidden;
         }
         h1 {
+            font-family: "1440 Workshop", serif;
             background: black;
             color: red;
             font-family: serif;
             font-style: italic;
-            font-size: 30vw;
-            line-height: 1.1;
+            font-size: 26vw;
+            line-height: 1;
+            letter-spacing: 0vw;
+            text-transform: uppercase;
+            font-weight: 300;
             margin: 0;
-            transform: scaleY(1.55) translate(0vw, 0vw);
+            transform: translate(-50%, -50%) scaleY(1.55);
+            /* text-transform: uppercase; */
+            position: fixed;
+            top: 50%;
+            left: 50%;
+
         }
     </style>
 </head>
 <body>
-    <h1>LOOSE</h1>
+    <h1></h1>
+    <script>
+        const text = 'loose';
+
+        const fonts = ['"1440 Workshop", serif', 'serif'];
+
+        const container = document.querySelector('h1');
+
+        [...text].forEach(letter => {
+            const span = document.createElement('span');
+
+            span.textContent = letter;
+
+            const randomFont = fonts[Math.floor(Math.random() * fonts.length)];
+
+            span.style.fontFamily = randomFont;
+
+            container.appendChild(span);
+        });
+    </script>
 </body>
 </html>
