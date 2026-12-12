@@ -1,19 +1,18 @@
 import data from '../assets/data/anxietyProvokingWebsite.js';
 
-const startElem = document.getElementById("start");
-let websites, distractions;
-let windowsCurrent = [], windowsLoose = [], windowsWin = [];
-let windowsDistraction = [];
-let indexWindow = 0
-let currentWindow
+let websites, distractions
+let windowsCurrent = [], currentWindow
+let windowsDistraction = []
 let goalWindow, playerWindow
-let state = 'playing'
+let state = 'pause'
+let level = 1
+let direction = 1
 
 
 // Set event listeners for the start and stop buttons
 export function initPopupHell() {
-    websites = data.websites;
-    distractions = data.distractions;
+    websites = data.websites
+    distractions = data.distractions
 
     window.addEventListener("captureReady", (event) => {
         window.setTimeout(()=>{
@@ -70,7 +69,7 @@ function createDistractionWindow(){
 }
 
 function createPlayerWindow(){
-    const windowFeatures = `left=200,top=${window.innerHeight * 0.5 - 50},width=100,height=100`
+    const windowFeatures = `left=0,top=${window.innerHeight * 0.5 - 50},width=100,height=100`
     const newWindow = window.open('about:blank', '', windowFeatures);
     if (newWindow) {
         newWindow.document.write(`
@@ -94,7 +93,7 @@ function createPlayerWindow(){
 
 function createGoalWindow(){
     const randomIndex = Math.floor(Math.random()*(distractions.length))
-    const windowFeatures = `left=${window.innerWidth - 200},top=${window.innerHeight * 0.5 - 100},width=400,height=300`
+    const windowFeatures = `left=${window.outerWidth - 200},top=${window.innerHeight * 0.5 - 100},width=400,height=300`
     const newWindow = window.open(
       websites[randomIndex],
       "_popup",
@@ -113,6 +112,7 @@ function animate() {
                 // statePopup('win')
                 console.log('WIN')
                 state = 'pause'
+                level += 1
                 resetWindows()
 
                 window.setTimeout(()=>{
@@ -140,10 +140,16 @@ function animate() {
                     window.setTimeout(()=>{
                         createLevel()
                     }, 5000)
+                } else {
+                    if(level == 1){
+                        if(distraction){
+                            moveDistraction(distraction)
+                        }
+                    }
                 }
             }
             if(state !== 'pause'){
-                playerWindow.moveBy(1, 0)
+                playerWindow.moveBy((level + 1), 0)
             }
         }
     }
@@ -194,9 +200,25 @@ function resetWindows(){
 
 function createLevel(){
     goalWindow = createGoalWindow()
-    
     playerWindow = createPlayerWindow()
-    // windowsCurrent.push(playerWindow)
+
     createDistractionWindow()
+
     state = 'playing'
+}
+
+function moveDistraction(distraction){
+        const screenHeight = window.screen.availHeight;
+        const windowHeight = distraction.outerHeight;
+        const currentTop = distraction.screenY;
+
+
+        if (currentTop + windowHeight >= screenHeight) {
+            direction = -1;
+        }
+
+        if (currentTop <= 0) {
+            direction = 1;
+        }
+        distraction.moveBy(0, level * direction);
 }
