@@ -19,10 +19,10 @@ export function initPopupHell() {
         // myObject.setVideo(event.detail.stream);
         window.setTimeout(()=>{
             // statePopup('win')
-            goalWindow = createWindow()
-            windowsCurrent.push(goalWindow)
+            goalWindow = createGoalWindow()
+            
             playerWindow = createPlayerWindow()
-            windowsCurrent.push(playerWindow)
+            // windowsCurrent.push(playerWindow)
             createDistractionWindow()
             requestAnimationFrame(animate);
             // TO DO : the more window the faster
@@ -45,18 +45,30 @@ function createDistractionWindow(){
     // const randomHeight= Math.floor(Math.random()*(window.innerHeight)) - 200
     const randomTop = 200
     const randomLeft = 500
-    const randomWidth = 100
-    const randomHeight = 100
+    const randomWidth = 450
+    const randomHeight = 450
 
     const windowFeatures = `left=${randomLeft},top=${randomTop},width=${randomWidth},height=${randomHeight}`
     console.log(windowFeatures)
     const newWindow = window.open('about:blank', '', windowFeatures);
     if (newWindow) {
 
-        newWindow.document.write(`
-            <style>html,body{margin:0;height:100%}iframe{border:0;width:100%;height:100%}</style>
-            <iframe src="${ distractions[randomIndex]}"></iframe>
+    newWindow.document.write(`
+            <html>
+                <head>
+                    <title>Distraction</title>
+                    <style>
+                        html, body { margin: 0; height: 100%; }
+                        iframe { border: 0; width: 100%; height: 100%; }
+                    </style>
+                </head>
+                <body>
+                    <iframe src="${distractions[randomIndex]}"></iframe>
+                </body>
+            </html>
         `);
+
+        newWindow.document.title = 'Distraction';
         newWindow.document.close();
     }
     currentWindow = newWindow
@@ -68,37 +80,63 @@ function createPlayerWindow(){
     const newWindow = window.open('about:blank', '', windowFeatures);
     if (newWindow) {
         newWindow.document.write(`
-            <style>html,body{margin:0;height:100%}img{border:0;width:100%;height:100%}</style>
-            <img src="../assets/img/monkey.gif"></iframe>
+            <html>
+                <head>
+                    <title>Me</title>
+                    <style>html,body{margin:0;height:100%}img{border:0;width:100%;height:100%;object-fit: cover;}</style>
+                </head>
+                <body>
+                    <img src="../assets/img/monkey.gif"></iframe>
+                </body>
+            </html>
         `);
+
+        newWindow.document.title = 'Me';
         newWindow.document.close();
     }
+    windowsCurrent.push(newWindow)
     return newWindow
 }
 
-function createWindow(){
+function createGoalWindow(){
+    const randomIndex = Math.floor(Math.random()*(distractions.length))
     const windowFeatures = `left=${window.innerWidth - 200},top=${window.innerHeight * 0.5 - 100},width=400,height=300`
     console.log(windowFeatures)
     const newWindow = window.open(
-      websites[0],
+      websites[randomIndex],
       "_popup",
       windowFeatures,
     )
+    windowsCurrent.push(newWindow)
     return newWindow
 }
 
 function animate() {
     if(state == 'playing'){
         if(playerWindow){
-            if(playerWindow.screenLeft <= window.innerWidth - 200){
+            if(playerWindow.screenLeft <= window.outerWidth - 400){
                 playerWindow.moveBy(1, 0)
             } else {
-                statePopup('win')
+                // statePopup('win')
+                console.log('WIN')
                 state = 'pause'
             }
             for(const distraction of windowsDistraction){
-                if(playerWindow.screenLeft > distraction.screenLeft && (playerWindow.screenTop) > distraction.screenTop ){
-                    statePopup('loose')
+                console.log(distraction.screenLeft)
+                if(
+                    // ON regarde dans la largeur
+                    (
+                        ((playerWindow.screenLeft ) > distraction.screenLeft) &&
+                        ((playerWindow.screenLeft + playerWindow.outerWidth ) < (distraction.screenLeft + distraction.outerWidth) )
+                    ) &&
+                    (
+                        ((playerWindow.screenTop ) > distraction.screenTop) &&
+                        ((playerWindow.screenTop + playerWindow.outerHeight  ) < distraction.screenTop + distraction.outerHeight )
+                    ) 
+                ){
+                    // statePopup('loose')
+                    console.log('LOOSE')
+
                     state = 'pause'
                 }
             }

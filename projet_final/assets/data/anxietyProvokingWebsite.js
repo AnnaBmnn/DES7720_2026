@@ -14,16 +14,10 @@ const data = {
     "https://dpt-co.atlassian.net/jira/software/projects/C7/boards/548"
   ],
   "distractions": [
+    "https://picsum.org/1200/1200",
+    "https://en.wikipedia.org/wiki/Special:Random",
     "https://www.nova.fr/episode/la-chronique-d-aymeric-lompret-liberez-sarko-la-chronique-d-aymeric-lompret",
     "https://www.youtube.com/embed/KPcW2tLj6W0?si=VPaPRsQV5WGU9sh2",
-    "https://www.instagram.com/",
-    "https://fr.wikipedia.org/wiki/Astrolabe",
-    "https://www.facebook.com/messages/e2ee/t/24143114968606599",
-    "https://trcc.timrodenbroeker.de/creative-coding-with-ai-is-not-creative-coding/",
-    "https://www.transavia.com/accueil/fr-fr",
-    "https://cinemacinema.ca/fr/cinema-beaubien/films",
-    "https://www.nts.live/about",
-    "https://www.youtube.com/watch?v=3sqwua2ffzQ"
   ]
 }
 
