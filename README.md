@@ -217,11 +217,11 @@ Questions
 TO DO
 - [ ] Le son
 - [x] Les niveaux
-- [ ] Le on boarding
+- [x] Le on boarding
 - [ ] Interface compteur jeu
 - [x] Clean l'interface du dome
 - [ ] Créer des fichiers CSS 
-- [ ] Mettre une typo nice par style de popup
+- [x] Mettre une typo nice par style de popup
 - [x] En lever le timing mais mettre un bouton restart
 
 ----

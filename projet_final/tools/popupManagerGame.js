@@ -7,7 +7,7 @@ let goalWindow, playerWindow
 let state = 'pause'
 let level = 0
 let direction = 1
-const stateLoosish = ['loose', 'sleep', '']
+const stateLoosish = ['loose', 'sleep', 'rest']
 let buttonRestart = document.querySelector('#restart')
 let buttonNext = document.querySelector('#next')
 
@@ -19,7 +19,6 @@ export function initPopupHell() {
     distractions = data.distractions
 
     window.addEventListener("captureReady", (event) => {
-        createStatePopups('rest')
         createInstructionPopup()
         window.setTimeout(()=>{
             createLevel()
