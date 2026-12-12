@@ -2,11 +2,13 @@ import data from '../assets/data/anxietyProvokingWebsite.js';
 
 const startElem = document.getElementById("start");
 let websites, distractions;
-let windowsCurrent = [];
-let windowsHistory = [];
+let windowsCurrent = [], windowsLoose = [];
+let windowsDistraction = [];
 let indexWindow = 0
 let currentWindow
 let goalWindow, playerWindow
+let state = 'playing'
+
 
 // Set event listeners for the start and stop buttons
 export function initPopupHell() {
@@ -18,14 +20,15 @@ export function initPopupHell() {
 
         // myObject.setVideo(event.detail.stream);
         window.setTimeout(()=>{
-            goalWindow = createWindow()
-            windowsCurrent.push(goalWindow)
-            playerWindow = createPlayerWindow()
-            windowsCurrent.push(playerWindow)
-
+            loosePopup()
+            // goalWindow = createWindow()
+            // windowsCurrent.push(goalWindow)
+            // playerWindow = createPlayerWindow()
+            // windowsCurrent.push(playerWindow)
+            // createDistractionWindow()
             requestAnimationFrame(animate);
             // TO DO : the more window the faster
-        }, 2000)
+        }, 300)
     });
 
     // Focus the window so that it doesn't diseapper if we mis click
@@ -47,12 +50,16 @@ function openWindow() {
     createIframeWindow();
 }
 
-function createIframeWindow(){
+function createDistractionWindow(){
     const randomIndex = Math.floor(Math.random()*(distractions.length))
-    const randomTop = Math.floor(Math.random()*(window.innerHeight)) - 300
-    const randomLeft = Math.floor(Math.random()*(window.innerWidth)) - 300
-    const randomWidth = Math.floor(Math.random()*(window.innerWidth)) - 200
-    const randomHeight= Math.floor(Math.random()*(window.innerHeight)) - 200
+    // const randomTop = Math.floor(Math.random()*(window.innerHeight)) - 300
+    // const randomLeft = Math.floor(Math.random()*(window.innerWidth)) - 300
+    // const randomWidth = Math.floor(Math.random()*(window.innerWidth)) - 200
+    // const randomHeight= Math.floor(Math.random()*(window.innerHeight)) - 200
+    const randomTop = 200
+    const randomLeft = 500
+    const randomWidth = 100
+    const randomHeight = 100
 
     const windowFeatures = `left=${randomLeft},top=${randomTop},width=${randomWidth},height=${randomHeight}`
     console.log(windowFeatures)
@@ -64,17 +71,13 @@ function createIframeWindow(){
             <iframe src="${ distractions[randomIndex]}"></iframe>
         `);
         newWindow.document.close();
-        newWindow.addEventListener('beforeunload', (newWindow) => {
-            indexWindow += 1 
-            createIframeWindow()
-        });
     }
     currentWindow = newWindow
-    windowsCurrent.push(newWindow);
+    windowsDistraction.push(newWindow);
 }
 
 function createPlayerWindow(){
-    const windowFeatures = `left=0,top=${window.innerHeight * 0.5 - 50},width=100,height=100`
+    const windowFeatures = `left=200,top=${window.innerHeight * 0.5 - 50},width=100,height=100`
     const newWindow = window.open('about:blank', '', windowFeatures);
     if (newWindow) {
 
@@ -103,38 +106,50 @@ function createWindow(){
 }
 
 function animate() {
-    if(playerWindow){
-        console.log(playerWindow.screenLeft)
-        console.log(goalWindow)
-        console.log('-----')
-        if(playerWindow.screenLeft <= window.innerWidth - 200){
-            playerWindow.moveBy(1, 0)
-        } else {
-            console.log('WIN')
+    if(state == 'playing'){
+        if(playerWindow){
+            if(playerWindow.screenLeft <= window.innerWidth - 200){
+                playerWindow.moveBy(1, 0)
+            } else {
+                console.log('WIN')
+                state = 'pause'
+            }
+            for(const distraction of windowsDistraction){
+                if(playerWindow.screenLeft > distraction.screenLeft && (playerWindow.screenTop) > distraction.screenTop ){
+                    console.log('LOOSE')
+                    loosePopup()
+                    state = 'pause'
+                }
+            }
         }
-        // if(indexWindow == 0){
-        //     currentWindow.moveBy(0, 0)
-        // }else if(indexWindow == 1){
-        //     currentWindow.moveBy(1, 0)
-        // } else if(indexWindow == 2){
-        //     currentWindow.moveBy(0, 1)
-        // } else if(indexWindow == 3){
-        //     currentWindow.moveBy(1, 1)
-        // }
-        // for (let i = windowsCurrent.length - 1; i >= 0; i--) {
-        //     if(windowsCurrent[i].closed){
-        //         const windowRemoved = windowsCurrent.splice(i, 1);
-        //         windowsHistory.push(...windowRemoved);
-        //     }
-        // }
-        // Si on a fermé toutes les fenetres, mais qu'il y en a déjà eu une de fermée
-        // if(windowsCurrent.length == 0 && windowsHistory.length > 0){
-        //     console.log('toutes les fenetres sont fermé')
-        //     for(let i = 0; i < windowsHistory.length + 1; i++){
-        //         createIframeWindow()
-        //     }
-        // }
     }
-    requestAnimationFrame(animate);
 
+    requestAnimationFrame(animate);
+}
+
+function loosePopup(){
+    let loosePopups = []
+    for(let i = 0; i < 5; i++){
+        window.setTimeout(function(){
+            const width = i * 100 * 1.5 + 100;
+            const height = width * 0.5;
+            const left = window.outerWidth * 0.5 - width * 0.5
+            const top = window.outerHeight * 0.5 - height * 0.5
+            const windowFeatures = `left=${left},top=${top},width=${width},height=${height}`
+            const newWindow = window.open('./loose.html', '', windowFeatures);
+            windowsCurrent.push(newWindow)
+            windowsLoose.push(newWindow)
+
+            windowsLoose.forEach((win, index) => {
+                const reverseIndex = windowsLoose.length - 1 - index;
+
+                setTimeout(() => {
+                    windowsLoose[reverseIndex].focus();
+                }, index * 300);
+            });
+        }, 1000)
+    }
+
+
+    // return newWindow
 }
