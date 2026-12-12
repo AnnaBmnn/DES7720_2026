@@ -5,6 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Win</title>
     <style>
+        @font-face {
+            font-family: "Nieuk";
+            src: url("../assets/fonts/Nieuk-Test.woff2") format("woff");
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
         body {
             background: red;
             text-align: center;
@@ -27,6 +34,25 @@
     </style>
 </head>
 <body>
-    <h1>WIN</h1>
+    <h1></h1>
+    <script>
+        const text = 'win';
+
+        const fonts = ['serif', 'serif'];
+
+        const container = document.querySelector('h1');
+
+        [...text].forEach(letter => {
+            const span = document.createElement('span');
+
+            span.textContent = letter;
+
+            const randomFont = fonts[Math.floor(Math.random() * fonts.length)];
+
+            span.style.fontFamily = randomFont;
+
+            container.appendChild(span);
+        });
+    </script>
 </body>
 </html>

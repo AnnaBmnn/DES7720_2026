@@ -5,6 +5,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Rest</title>
     <style>
+        @font-face {
+            font-family: "TINY5x3-140";
+            src: url("../assets/fonts/TINY5x3-140.woff") format("woff");
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+        }
         body {
             background: red;
             text-align: center;
@@ -24,6 +31,25 @@
     </style>
 </head>
 <body>
-    <h1>rest</h1>
+    <h1></h1>
+    <script>
+        const text = 'rest';
+
+        const fonts = ['"TINY5x3-140", serif', 'serif'];
+
+        const container = document.querySelector('h1');
+
+        [...text].forEach(letter => {
+            const span = document.createElement('span');
+
+            span.textContent = letter;
+
+            const randomFont = fonts[Math.floor(Math.random() * fonts.length)];
+
+            span.style.fontFamily = randomFont;
+
+            container.appendChild(span);
+        });
+    </script>
 </body>
 </html>

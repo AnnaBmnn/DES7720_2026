@@ -7,9 +7,10 @@ let goalWindow, playerWindow
 let state = 'pause'
 let level = 0
 let direction = 1
-const stateLoosish = ['loose', 'sleep', 'rest']
+const stateLoosish = ['loose', 'sleep', '']
 let buttonRestart = document.querySelector('#restart')
 let buttonNext = document.querySelector('#next')
+
 
 
 // Set event listeners for the start and stop buttons
@@ -18,6 +19,8 @@ export function initPopupHell() {
     distractions = data.distractions
 
     window.addEventListener("captureReady", (event) => {
+        createStatePopups('rest')
+        createInstructionPopup()
         window.setTimeout(()=>{
             createLevel()
             requestAnimationFrame(animate)
@@ -118,7 +121,7 @@ function animate() {
             // On vérifie si on gagne
             if(playerWindow.screenLeft > window.outerWidth - 400){
                 // COndition pour gagner
-                statePopup('win')
+                createStatePopups('win')
                 console.log('WIN')
                 state = 'pause'
                 level += 1
@@ -143,7 +146,7 @@ function animate() {
                 ){
                     const randomIndex = Math.floor(Math.random()*(stateLoosish.length))
             
-                    statePopup(stateLoosish[randomIndex])
+                    createStatePopups(stateLoosish[randomIndex])
                     state = 'pause'
 
                     resetWindows()
@@ -167,7 +170,7 @@ function animate() {
     requestAnimationFrame(animate);
 }
 
-function  statePopup(state){
+function  createStatePopups(state){
     const barTopWindow = 25
     const barTopPopup = 65
     const nbrPopupColumn = 3
@@ -189,6 +192,21 @@ function  statePopup(state){
             windowsCurrent.push(newWindow)
         }, 200)
     }
+}
+
+function  createInstructionPopup(){
+    window.setTimeout(()=>{
+        const path = `./instruction.html`
+        const left = 0
+        const top =  65
+        const width = 400
+        const height = 250
+
+        // on arrete la boucle for si la dernière ligne est trop proche de la fin
+        const windowFeatures = `left=${left},top=${top},width=${width},height=${height}`
+        const newWindow = window.open(path, '', windowFeatures);
+        windowsCurrent.push(newWindow)
+    }, 10)
 }
 
 function resetWindows(){

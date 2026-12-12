@@ -205,9 +205,10 @@ J'ai commencer à tester les écran you lose, au début je voulais mettee des pa
 Finalement j'ai tester de faire une grille et de séparer "you" et "loose" si l'on perd. Je trouve ça trop cool et je me dis que créer des collages de fêtre va surement être pour l'utilisateur.ice le fait d'arrêter le jeu d'éviter les distraction pour faire les to do, mais de contempler, regarder et assemble. Prendre une pause et prendre le temps.
 
 Questions
-- Est-ce que c'est assez stimulant ?
 - Problème : on peut et on est incité à déplacer les distractions mais on ne peut pas l'objectifs final : comme il est souvent bloqué, on n'a pas accès aux positions en direct
-- Si on a perdu ou gagné : on recommence après un timing ? Ou avoir fermé X fenetre ? ==> poarce que si timing : même si on arrête on va toujours perdre
+- A quel point pousser les nouveaux ?
+- Changer le restart de place ?
+
 
 <img src="./assets/img/20261212_01.png"  height="500" ></img>
 <img src="./assets/img/20261212_02.png"  height="500" ></img>
