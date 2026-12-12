@@ -220,6 +220,8 @@ TO DO
 - [ ] Interface compteur jeu
 - [x] Clean l'interface du dome
 - [ ] Créer des fichiers CSS 
+- [ ] Mettre une typo nice par style de popup
+- [x] En lever le timing mais mettre un bouton restart
 
 ----
 J'aime l'idée qu'on ne va pas fermer toutes les fenetres et donc retrouver loose ou win ou sleep ou rest dans ton interface

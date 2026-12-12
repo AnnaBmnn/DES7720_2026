@@ -8,6 +8,8 @@ let state = 'pause'
 let level = 0
 let direction = 1
 const stateLoosish = ['loose', 'sleep', 'rest']
+let buttonRestart = document.querySelector('#restart')
+let buttonNext = document.querySelector('#next')
 
 
 // Set event listeners for the start and stop buttons
@@ -29,6 +31,12 @@ export function initPopupHell() {
                 windowsCurrent[i].focus()
             }
         }
+    })
+    buttonRestart.addEventListener('click', ()=>{
+        createLevel()
+    })
+    buttonNext.addEventListener('click', ()=>{
+        createLevel()
     })
 }
 
@@ -115,10 +123,9 @@ function animate() {
                 state = 'pause'
                 level += 1
                 resetWindows()
-
                 window.setTimeout(()=>{
-                    createLevel()
-                }, 5000)
+                    buttonNext.classList.remove('hidden')
+                }, 2000)
             } 
             // On vérifie si on est dans une distraction
             for(const distraction of windowsDistraction){
@@ -141,8 +148,8 @@ function animate() {
 
                     resetWindows()
                     window.setTimeout(()=>{
-                        createLevel()
-                    }, 5000)
+                        buttonRestart.classList.remove('hidden')
+                    }, 2000)
                 } else {
                     if(level == 1){
                         if(distraction){
@@ -202,6 +209,8 @@ function resetWindows(){
 }
 
 function createLevel(){
+    buttonRestart.classList.add('hidden')
+    buttonNext.classList.add('hidden')
     goalWindow = createGoalWindow()
     playerWindow = createPlayerWindow()
 
