@@ -5,8 +5,9 @@ let windowsCurrent = [], currentWindow
 let windowsDistraction = []
 let goalWindow, playerWindow
 let state = 'pause'
-let level = 1
+let level = 0
 let direction = 1
+const stateLoosish = ['loose', 'sleep', 'rest']
 
 
 // Set event listeners for the start and stop buttons
@@ -109,7 +110,7 @@ function animate() {
             // On vérifie si on gagne
             if(playerWindow.screenLeft > window.outerWidth - 400){
                 // COndition pour gagner
-                // statePopup('win')
+                statePopup('win')
                 console.log('WIN')
                 state = 'pause'
                 level += 1
@@ -133,7 +134,9 @@ function animate() {
                         ((playerWindow.screenTop + playerWindow.outerHeight  ) < distraction.screenTop + distraction.outerHeight )
                     ) 
                 ){
-                    // statePopup('loose')
+                    const randomIndex = Math.floor(Math.random()*(stateLoosish.length))
+            
+                    statePopup(stateLoosish[randomIndex])
                     state = 'pause'
 
                     resetWindows()

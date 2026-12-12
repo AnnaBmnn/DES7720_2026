@@ -207,7 +207,7 @@ Finalement j'ai tester de faire une grille et de séparer "you" et "loose" si l'
 Questions
 - Est-ce que c'est assez stimulant ?
 - Problème : on peut et on est incité à déplacer les distractions mais on ne peut pas l'objectifs final : comme il est souvent bloqué, on n'a pas accès aux positions en direct
-- Si on a perdu ou gagné : on recommence après un timing ? Ou avoir fermé X fenetre ?
+- Si on a perdu ou gagné : on recommence après un timing ? Ou avoir fermé X fenetre ? ==> poarce que si timing : même si on arrête on va toujours perdre
 
 <img src="./assets/img/20261212_01.png"  height="500" ></img>
 <img src="./assets/img/20261212_02.png"  height="500" ></img>
@@ -215,7 +215,7 @@ Questions
 
 TO DO
 - [ ] Le son
-- [ ] Les niveaux
+- [x] Les niveaux
 - [ ] Le on boarding
 - [ ] Interface compteur jeu
 - [x] Clean l'interface du dome
@@ -223,3 +223,7 @@ TO DO
 
 ----
 J'aime l'idée qu'on ne va pas fermer toutes les fenetres et donc retrouver loose ou win ou sleep ou rest dans ton interface
+
+
+## Test 
+En testannt : recommencer avec u timing va beaucoup trop vite. On va faire afficher un bouton restart ou next level sous une fenêtre
