@@ -192,3 +192,20 @@ Prochaines étapes :
 - faire des niveaux
 - faire un gagner et perdu
 - faire la DA
+
+
+## 12/12/2026
+
+Je me disais que ce qui posait problème dans mon projet c'est que **la distraction** était le problème, plutôt que **la to do list infini**.
+Je vais réflechir à ça.
+Je veux ausis que l'utisateur•ice gagne vraiment en faisant rien, pas en gagnant le jeu qui devient infaisable. <br>
+
+J'ai commencer à tester les écran you lose, au début je voulais mettee des pages "you loose" de plus petit au plus grand, l'un pardessus l'autre, mais le focus fonctionnait pas forcément pour mettre l'un par dessus l'autre, même avec un délai qui selectionne du plus loin au plus proche.
+
+Finalement j'ai tester de faire une grille et de séparer "you" et "loose" si l'on perd. Je trouve ça trop cool et je me dis que créer des collages de fêtre va surement être pour l'utilisateur.ice le fait d'arrêter le jeu d'éviter les distraction pour faire les to do, mais de contempler, regarder et assemble. Prendre une pause et prendre le temps.
+
+Questions
+- Est-ce que c'est assez stimulant ?
+
+<img src="./assets/img/20261212_01.png"  height="500" ></img>
+<img src="./assets/img/20261212_02.png"  height="500" ></img>

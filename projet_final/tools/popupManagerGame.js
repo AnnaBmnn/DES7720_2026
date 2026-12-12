@@ -128,26 +128,35 @@ function animate() {
 }
 
 function loosePopup(){
-    let loosePopups = []
-    for(let i = 0; i < 5; i++){
-        window.setTimeout(function(){
-            const width = i * 100 * 1.5 + 100;
-            const height = width * 0.5;
-            const left = window.outerWidth * 0.5 - width * 0.5
-            const top = window.outerHeight * 0.5 - height * 0.5
-            const windowFeatures = `left=${left},top=${top},width=${width},height=${height}`
-            const newWindow = window.open('./loose.html', '', windowFeatures);
+    const barTopWindow = 25
+    const barTopPopup = 65
+    const nbrPopupColumn = 3
+    const width =  (window.outerWidth / nbrPopupColumn) 
+    const height = (width * 0.25) + barTopPopup
+    const nbrColumnRow = (window.outerHeight - barTopWindow) / height
+    const nbrTotal = nbrPopupColumn * nbrColumnRow
+    for(let i = 0; i < nbrTotal; i++){
+        window.setTimeout(()=>{
+
+            const path = i % 2 ? './loose.html' : './you.html'
+            const left = (i % nbrPopupColumn) * width
+            const top =  barTopWindow + Math.floor(i / nbrPopupColumn) * (height + 40 ) 
+
+            if(i == 0){
+                console.log(width)
+                console.log(height)
+                console.log(width)
+                console.log(left)
+                console.log(top)
+            }
+
+            // on arrete la boucle for si la dernière ligne est trop proche de la fin
+            if((top + height * 0.75 > window.outerHeight)) return 
+            const windowFeatures = `left=${left},top=${top},width=${width},height=${height - 20}`
+            const newWindow = window.open(path, '', windowFeatures);
             windowsCurrent.push(newWindow)
             windowsLoose.push(newWindow)
-
-            windowsLoose.forEach((win, index) => {
-                const reverseIndex = windowsLoose.length - 1 - index;
-
-                setTimeout(() => {
-                    windowsLoose[reverseIndex].focus();
-                }, index * 300);
-            });
-        }, 1000)
+        }, 200)
     }
 
 
