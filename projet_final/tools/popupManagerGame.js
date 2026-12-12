@@ -2,7 +2,7 @@ import data from '../assets/data/anxietyProvokingWebsite.js';
 
 const startElem = document.getElementById("start");
 let websites, distractions;
-let windowsCurrent = [], windowsLoose = [];
+let windowsCurrent = [], windowsLoose = [], windowsWin = [];
 let windowsDistraction = [];
 let indexWindow = 0
 let currentWindow
@@ -20,7 +20,7 @@ export function initPopupHell() {
 
         // myObject.setVideo(event.detail.stream);
         window.setTimeout(()=>{
-            loosePopup()
+            sleepPopup()
             // goalWindow = createWindow()
             // windowsCurrent.push(goalWindow)
             // playerWindow = createPlayerWindow()
@@ -138,7 +138,7 @@ function loosePopup(){
     for(let i = 0; i < nbrTotal; i++){
         window.setTimeout(()=>{
 
-            const path = i % 2 ? './loose.html' : './you.html'
+            const path = i % 2 ? './loose.html' : './you-loose.html'
             const left = (i % nbrPopupColumn) * width
             const top =  barTopWindow + Math.floor(i / nbrPopupColumn) * (height + 40 ) 
 
@@ -156,6 +156,78 @@ function loosePopup(){
             const newWindow = window.open(path, '', windowFeatures);
             windowsCurrent.push(newWindow)
             windowsLoose.push(newWindow)
+        }, 200)
+    }
+
+
+    // return newWindow
+}
+// Faire une seul fonction et passer en paramètre le type pour générer les paths
+function winPopup(){
+    const barTopWindow = 25
+    const barTopPopup = 65
+    const nbrPopupColumn = 3
+    const width =  (window.outerWidth / nbrPopupColumn) 
+    const height = (width * 0.25) + barTopPopup
+    const nbrColumnRow = (window.outerHeight - barTopWindow) / height
+    const nbrTotal = nbrPopupColumn * nbrColumnRow
+    for(let i = 0; i < nbrTotal; i++){
+        window.setTimeout(()=>{
+
+            const path = i % 2 ? './win.html' : './you-win.html'
+            const left = (i % nbrPopupColumn) * width
+            const top =  barTopWindow + Math.floor(i / nbrPopupColumn) * (height + 40 ) 
+
+            if(i == 0){
+                console.log(width)
+                console.log(height)
+                console.log(width)
+                console.log(left)
+                console.log(top)
+            }
+
+            // on arrete la boucle for si la dernière ligne est trop proche de la fin
+            if((top + height * 0.75 > window.outerHeight)) return 
+            const windowFeatures = `left=${left},top=${top},width=${width},height=${height - 20}`
+            const newWindow = window.open(path, '', windowFeatures);
+            windowsCurrent.push(newWindow)
+            windowsWin.push(newWindow)
+        }, 200)
+    }
+
+
+    // return newWindow
+}
+
+function  sleepPopup(){
+    const barTopWindow = 25
+    const barTopPopup = 65
+    const nbrPopupColumn = 3
+    const width =  (window.outerWidth / nbrPopupColumn) 
+    const height = (width * 0.25) + barTopPopup
+    const nbrColumnRow = (window.outerHeight - barTopWindow) / height
+    const nbrTotal = nbrPopupColumn * nbrColumnRow
+    for(let i = 0; i < nbrTotal; i++){
+        window.setTimeout(()=>{
+
+            const path = i % 2 ? './sleep.html' : './you-sleep.html'
+            const left = (i % nbrPopupColumn) * width
+            const top =  barTopWindow + Math.floor(i / nbrPopupColumn) * (height + 40 ) 
+
+            if(i == 0){
+                console.log(width)
+                console.log(height)
+                console.log(width)
+                console.log(left)
+                console.log(top)
+            }
+
+            // on arrete la boucle for si la dernière ligne est trop proche de la fin
+            if((top + height * 0.75 > window.outerHeight)) return 
+            const windowFeatures = `left=${left},top=${top},width=${width},height=${height - 20}`
+            const newWindow = window.open(path, '', windowFeatures);
+            windowsCurrent.push(newWindow)
+            windowsWin.push(newWindow)
         }, 200)
     }
 
