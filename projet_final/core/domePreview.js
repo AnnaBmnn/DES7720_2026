@@ -68,7 +68,8 @@ export function createDomePreview(renderer, texture, fovDegrees) {
     camera.fov = 60;
     camera.updateProjectionMatrix();
     controls.target.set(0, 0, 0);
-    camera.position.set(...(inside ? [0, -0.05, 0.001] : [4, -2, 5]));
+    if (inside) camera.position.set(0, -0.05, 0.001);
+    else camera.position.setFromSphericalCoords(3.113, Math.PI - 0.001, 0.56);
     controls.update();
   }
 

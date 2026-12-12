@@ -263,6 +263,8 @@ fov.onchange = () => {
 };
 window.addEventListener("resize", () => { if (!capturing) resize(); });
 window.addEventListener("keydown", (event) => {
+  // remove the event because we don't want to see it 
+  return false
   if (event.key.toLowerCase() !== "m" || event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
   if (event.target.isContentEditable || event.target.matches("textarea, input[type=text]:not([readonly])")) return;
   event.preventDefault();

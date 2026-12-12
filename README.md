@@ -206,6 +206,7 @@ Finalement j'ai tester de faire une grille et de séparer "you" et "loose" si l'
 
 Questions
 - Est-ce que c'est assez stimulant ?
+- Problème : on peut et on est incité à déplacer les distractions mais on ne peut pas l'objectifs final : comme il est souvent bloqué, on n'a pas accès aux positions en direct
 
 <img src="./assets/img/20261212_01.png"  height="500" ></img>
 <img src="./assets/img/20261212_02.png"  height="500" ></img>
@@ -216,4 +217,8 @@ TO DO
 - [ ] Les niveaux
 - [ ] Le on boarding
 - [ ] Interface compteur jeu
-- [ ] Clean l'interface du dome
+- [x] Clean l'interface du dome
+- [ ] Créer des fichiers CSS 
+
+----
+J'aime l'idée qu'on ne va pas fermer toutes les fenetres et donc retrouver loose ou win ou sleep ou rest dans ton interface

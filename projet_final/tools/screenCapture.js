@@ -57,7 +57,7 @@ async function startCapture() {
 
     // dumpOptionsInfo();
     window.dispatchEvent(new CustomEvent("captureReady"));
-
+    startElem.classList.add('hidden')
   } catch (err) {
     console.error(err);
   }
