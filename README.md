@@ -207,6 +207,7 @@ Finalement j'ai tester de faire une grille et de séparer "you" et "loose" si l'
 Questions
 - Est-ce que c'est assez stimulant ?
 - Problème : on peut et on est incité à déplacer les distractions mais on ne peut pas l'objectifs final : comme il est souvent bloqué, on n'a pas accès aux positions en direct
+- Si on a perdu ou gagné : on recommence après un timing ? Ou avoir fermé X fenetre ?
 
 <img src="./assets/img/20261212_01.png"  height="500" ></img>
 <img src="./assets/img/20261212_02.png"  height="500" ></img>

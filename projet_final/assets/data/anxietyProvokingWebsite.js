@@ -14,7 +14,7 @@ const data = {
     "https://dpt-co.atlassian.net/jira/software/projects/C7/boards/548"
   ],
   "distractions": [
-    "https://picsum.org/1200/1200",
+    "https://picsum.org/450/450",
     "https://en.wikipedia.org/wiki/Special:Random",
     "https://www.nova.fr/episode/la-chronique-d-aymeric-lompret-liberez-sarko-la-chronique-d-aymeric-lompret",
     "https://www.youtube.com/embed/KPcW2tLj6W0?si=VPaPRsQV5WGU9sh2",

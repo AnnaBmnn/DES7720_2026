@@ -16,23 +16,18 @@ export function initPopupHell() {
     distractions = data.distractions;
 
     window.addEventListener("captureReady", (event) => {
-        // myObject.setVideo(event.detail.stream);
         window.setTimeout(()=>{
-            // statePopup('win')
-            goalWindow = createGoalWindow()
-            
-            playerWindow = createPlayerWindow()
-            // windowsCurrent.push(playerWindow)
-            createDistractionWindow()
-            requestAnimationFrame(animate);
-            // TO DO : the more window the faster
+            createLevel()
+            requestAnimationFrame(animate)
         }, 300)
     });
 
     // Focus the window so that it doesn't diseapper if we mis click
     window.addEventListener('click', ()=>{
         for(let i = 0; i < windowsCurrent.length; i++){
-            windowsCurrent[i].focus()
+            if(windowsCurrent[i]){
+                windowsCurrent[i].focus()
+            }
         }
     })
 }
@@ -49,7 +44,6 @@ function createDistractionWindow(){
     const randomHeight = 450
 
     const windowFeatures = `left=${randomLeft},top=${randomTop},width=${randomWidth},height=${randomHeight}`
-    console.log(windowFeatures)
     const newWindow = window.open('about:blank', '', windowFeatures);
     if (newWindow) {
 
@@ -101,7 +95,6 @@ function createPlayerWindow(){
 function createGoalWindow(){
     const randomIndex = Math.floor(Math.random()*(distractions.length))
     const windowFeatures = `left=${window.innerWidth - 200},top=${window.innerHeight * 0.5 - 100},width=400,height=300`
-    console.log(windowFeatures)
     const newWindow = window.open(
       websites[randomIndex],
       "_popup",
@@ -114,15 +107,20 @@ function createGoalWindow(){
 function animate() {
     if(state == 'playing'){
         if(playerWindow){
-            if(playerWindow.screenLeft <= window.outerWidth - 400){
-                playerWindow.moveBy(1, 0)
-            } else {
+            // On vérifie si on gagne
+            if(playerWindow.screenLeft > window.outerWidth - 400){
+                // COndition pour gagner
                 // statePopup('win')
                 console.log('WIN')
                 state = 'pause'
-            }
+                resetWindows()
+
+                window.setTimeout(()=>{
+                    createLevel()
+                }, 5000)
+            } 
+            // On vérifie si on est dans une distraction
             for(const distraction of windowsDistraction){
-                console.log(distraction.screenLeft)
                 if(
                     // ON regarde dans la largeur
                     (
@@ -130,22 +128,28 @@ function animate() {
                         ((playerWindow.screenLeft + playerWindow.outerWidth ) < (distraction.screenLeft + distraction.outerWidth) )
                     ) &&
                     (
+                        // Dans la hauteur
                         ((playerWindow.screenTop ) > distraction.screenTop) &&
                         ((playerWindow.screenTop + playerWindow.outerHeight  ) < distraction.screenTop + distraction.outerHeight )
                     ) 
                 ){
                     // statePopup('loose')
-                    console.log('LOOSE')
-
                     state = 'pause'
+
+                    resetWindows()
+                    window.setTimeout(()=>{
+                        createLevel()
+                    }, 5000)
                 }
+            }
+            if(state !== 'pause'){
+                playerWindow.moveBy(1, 0)
             }
         }
     }
 
     requestAnimationFrame(animate);
 }
-
 
 function  statePopup(state){
     const barTopWindow = 25
@@ -155,9 +159,9 @@ function  statePopup(state){
     const height = (width * 0.25) + barTopPopup
     const nbrColumnRow = (window.outerHeight - barTopWindow) / height
     const nbrTotal = nbrPopupColumn * nbrColumnRow
+
     for(let i = 0; i < nbrTotal; i++){
         window.setTimeout(()=>{
-
             const path = i % 2 ? `./${state}.html` : `./you-${state}.html`
             const left = (i % nbrPopupColumn) * width
             const top =  barTopWindow + Math.floor(i / nbrPopupColumn) * (height + 40 ) 
@@ -169,7 +173,30 @@ function  statePopup(state){
             windowsCurrent.push(newWindow)
         }, 200)
     }
+}
 
+function resetWindows(){
+    // Close le player
+    if (playerWindow && !playerWindow.closed) {
+        playerWindow.close();
+    }
+    playerWindow = null
+    for(const distraction of windowsDistraction){
+        if (distraction && !windowsDistraction.closed) {
+            distraction.close();
+        }        
+    }
+    if (goalWindow && !goalWindow.closed) {
+        goalWindow.close();
+    }        
+    goalWindow = null
+}
 
-    // return newWindow
+function createLevel(){
+    goalWindow = createGoalWindow()
+    
+    playerWindow = createPlayerWindow()
+    // windowsCurrent.push(playerWindow)
+    createDistractionWindow()
+    state = 'playing'
 }
