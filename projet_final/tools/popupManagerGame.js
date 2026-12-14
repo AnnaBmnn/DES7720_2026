@@ -1,7 +1,7 @@
 import data from '../assets/data/anxietyProvokingWebsite.js';
 
 let websites, distractions
-let windowsCurrent = [], currentWindow
+let windowsCurrent = [], currentWindow, stateWindows = []
 let windowsDistraction = []
 let goalWindow, playerWindow
 let state = 'pause'
@@ -11,6 +11,7 @@ let direction = 1
 const stateLoosish = ['loose', 'sleep', 'rest']
 let buttonRestart = document.querySelector('#restart')
 let buttonNext = document.querySelector('#next')
+
 
 
 
@@ -45,14 +46,18 @@ export function initPopupHell() {
 
 function createDistractionWindow(){
     const randomIndex = Math.floor(Math.random()*(distractions.length))
-    const randomTop = Math.floor(Math.random()*(window.innerHeight)) - 300
-    const randomLeft = Math.floor(Math.random()*(window.innerWidth)) - 300
-    const randomWidth = Math.floor(Math.random()*(window.innerWidth)) - 200
-    const randomHeight= Math.floor(Math.random()*(window.innerHeight)) - 200
-    // const randomTop = 200
-    // const randomLeft = 500
-    // const randomWidth = 450
-    // const randomHeight = 450
+    let randomTop, randomLeft, randomWidth, randomHeight
+    if(level > 0){
+        randomTop = Math.floor(Math.random()*(window.innerHeight)) - 300
+        randomLeft = Math.floor(Math.random()*(window.innerWidth)) - 300
+        randomWidth = Math.floor(Math.random()*(window.innerWidth)) - 200
+        randomHeight= Math.floor(Math.random()*(window.innerHeight)) - 200
+    } else {
+        randomTop = 200
+        randomLeft = 500
+        randomWidth = 450
+        randomHeight = 450
+    }
 
     const windowFeatures = `left=${randomLeft},top=${randomTop},width=${randomWidth},height=${randomHeight}`
     const newWindow = window.open('about:blank', '', windowFeatures);
@@ -61,7 +66,7 @@ function createDistractionWindow(){
     newWindow.document.write(`
             <html>
                 <head>
-                    <title>Distraction</title>
+                    <title>Distraction ${randomIndex}</title>
                     <style>
                         html, body { margin: 0; height: 100%; }
                         iframe { border: 0; width: 100%; height: 100%; }
@@ -73,15 +78,20 @@ function createDistractionWindow(){
             </html>
         `);
 
-        newWindow.document.title = 'Distraction';
+        newWindow.document.title = 'Distraction' + randomIndex;
         newWindow.document.close();
     }
-    currentWindow = newWindow
+    // currentWindow = newWindow
     windowsDistraction.push(newWindow);
 }
 
 function createPlayerWindow(){
-    const windowFeatures = `left=0,top=${window.innerHeight * 0.5 - 50},width=100,height=100`
+    let windowFeatures
+    if(level > 2){
+        windowFeatures = `left=0,top=0,width=100,height=100`
+    }else {
+        windowFeatures = `left=0,top=${window.innerHeight * 0.5 - 50},width=100,height=100`
+    }
     const newWindow = window.open('about:blank', '', windowFeatures);
     if (newWindow) {
         newWindow.document.write(`
@@ -105,7 +115,12 @@ function createPlayerWindow(){
 
 function createGoalWindow(){
     const randomIndex = Math.floor(Math.random()*(distractions.length))
-    const windowFeatures = `left=${window.outerWidth - 200},top=${window.innerHeight * 0.5 - 100},width=400,height=300`
+    let windowFeatures
+    if(level > 2){
+        windowFeatures = `left=${window.outerWidth - 200},top=${window.innerHeight - 100},width=400,height=300`
+    }else {
+        windowFeatures = `left=${window.outerWidth - 200},top=${window.innerHeight * 0.5 - 100},width=400,height=300`
+    }
     const newWindow = window.open(
       websites[randomIndex],
       "_popup",
