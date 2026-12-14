@@ -45,14 +45,14 @@ export function initPopupHell() {
 
 function createDistractionWindow(){
     const randomIndex = Math.floor(Math.random()*(distractions.length))
-    // const randomTop = Math.floor(Math.random()*(window.innerHeight)) - 300
-    // const randomLeft = Math.floor(Math.random()*(window.innerWidth)) - 300
-    // const randomWidth = Math.floor(Math.random()*(window.innerWidth)) - 200
-    // const randomHeight= Math.floor(Math.random()*(window.innerHeight)) - 200
-    const randomTop = 200
-    const randomLeft = 500
-    const randomWidth = 450
-    const randomHeight = 450
+    const randomTop = Math.floor(Math.random()*(window.innerHeight)) - 300
+    const randomLeft = Math.floor(Math.random()*(window.innerWidth)) - 300
+    const randomWidth = Math.floor(Math.random()*(window.innerWidth)) - 200
+    const randomHeight= Math.floor(Math.random()*(window.innerHeight)) - 200
+    // const randomTop = 200
+    // const randomLeft = 500
+    // const randomWidth = 450
+    // const randomHeight = 450
 
     const windowFeatures = `left=${randomLeft},top=${randomTop},width=${randomWidth},height=${randomHeight}`
     const newWindow = window.open('about:blank', '', windowFeatures);
@@ -131,6 +131,7 @@ function animate() {
             } 
             // On vérifie si on est dans une distraction
             for(const distraction of windowsDistraction){
+                console.log(playerWindow)
                 if(playerWindow){
 
                     if(
@@ -156,8 +157,8 @@ function animate() {
                             buttonRestart.classList.remove('hidden')
                         }, 2000)
                     } else {
-                        if(level == 1){
-                            if(distraction){
+                        if(level == 1 ){
+                            if(distraction && distraction === distractions[0]){
                                 moveDistraction(distraction)
                             }
                         }
@@ -237,12 +238,18 @@ function createLevel(){
     goalWindow = createGoalWindow()
     playerWindow = createPlayerWindow()
 
-    createDistractionWindow()
+    // window.setTimeout(()=>{
+        for(let i = 0; i < (level) * 3 + 1 ; i++){
+            createDistractionWindow()
+        }
+    // }, 3000)
+
 
     state = 'playing'
 }
 
 function moveDistraction(distraction){
+    // FIX MOVING
         const screenHeight = window.screen.availHeight;
         const windowHeight = distraction.outerHeight;
         const currentTop = distraction.screenY;

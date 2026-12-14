@@ -234,3 +234,12 @@ En testannt : recommencer avec u timing va beaucoup trop vite. On va faire affic
 ## 14/12/2026 
 
 ### Retour en cours 
+
+ - faire deux fonds : un en mode jeu quand on a gagné et un en mode kaleidoscope pour la partie gagner
+ - dans le jeu : ajouter plus de popup de distractions, utiliser peut-être celle de pub des sites (Le secret pour réussir ta vir en 5 étapes...)
+ - dans la version kaelidoscope du jeu, ajouter des popups en mode "You can do it" / "Keep up" "Faster" / "Stronger", comme dans un cours de cross fit commando 
+ - Dans le dome, mettre plusieurs écran en mode concours, chacun est affiché à un endroit, à la fin celui qui gagne / perds est affiché en grand 
+
+
+TO DO
+- [ ] Dans les distractions, mettre 
