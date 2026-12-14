@@ -243,3 +243,53 @@ En testannt : recommencer avec u timing va beaucoup trop vite. On va faire affic
 
 TO DO
 - [ ] Dans les distractions, mettre 
+
+### Test avec Raed 
+
+Mon ami Raed est venu tester. 
+
+<video src="./assets/video/20261214/test.mp4"  height="500" controls></video>
+<img src="./assets/img/20261214_01.png"  height="500" ></img>
+
+Voici les observations et ajustement : 
+
+#### Observations 1
+- Il ne comprends pas ce qu'il faut faire au début. Il n'a pas le temps de lire les instructions et ça va vraiment vite.
+<br>
+* Ajustement *
+Remettre la première étape vraiment simple avec une seule distraction pas en aléatoire.
+Mettre la fenetre d'instruction, ajouter un click si possible pour dire "commencer"
+
+#### Observations 2
+- Quand il lit les observations, il ne fait pas la différences entre ce qui est une distraction, le joueur et l'objectif. 
+<br>
+* Ajustement *
+Je pense que avec la première étape simplifié cela sera plus clair, à tester
+
+#### Observation 3 
+- Par rapport à la popup du player qui avance, il l'a comparé  au temps qui passe, vraiment interessant. 
+<br>
+* Ajustement *
+Vraiment interessant. 
+
+#### Observation 4
+- Il ne comprend pas à quoi sert le fond, juste décoratif. 
+<br>
+* Ajustement *
+Comme dit dans les retours, l'utiliser pour donner des instructions. 
+Raed proposait aussi que le rond s'éloigne et revient vers ici, pour montrer le temps qui passe. 
+
+
+### Niveaux suite aux retours
+
+#### Niveau 1 : vraiment simple : le joueur -> fenetre -> objectif
+#### Niveau 2 : un peu d'aléatoire : le joueur -> fenetre alé * 3 -> objectif
+#### Niveau 3 et ++ : un peu d'aléatoire + on ajoute une fenetre tous les x temps + on augmente le niveau : le joueur -> fenetre alé * 3 + nouvelle fenetre * 30s -> objectif
+
+
+#### TO DO
+Liste de TODO suite aux retours.
+- [ ] Remettre le niveau simple
+- [ ] Mettre les instructions 
+- [ ] Mettre un fond avec les instruction "VA PLUS VITE"
+- [ ] Augmenter les niveaux de + en + vites 
