@@ -6,6 +6,7 @@ let windowsDistraction = []
 let goalWindow, playerWindow
 let state = 'pause'
 let level = 0
+let nbrTry = 0
 let direction = 1
 const stateLoosish = ['loose', 'sleep', 'rest']
 let buttonRestart = document.querySelector('#restart')
@@ -121,7 +122,6 @@ function animate() {
             if(playerWindow.screenLeft > window.outerWidth - 400){
                 // COndition pour gagner
                 createStatePopups('win')
-                console.log('WIN')
                 state = 'pause'
                 level += 1
                 resetWindows()
@@ -131,34 +131,39 @@ function animate() {
             } 
             // On vérifie si on est dans une distraction
             for(const distraction of windowsDistraction){
-                if(
-                    // ON regarde dans la largeur
-                    (
-                        ((playerWindow.screenLeft ) > distraction.screenLeft) &&
-                        ((playerWindow.screenLeft + playerWindow.outerWidth ) < (distraction.screenLeft + distraction.outerWidth) )
-                    ) &&
-                    (
-                        // Dans la hauteur
-                        ((playerWindow.screenTop ) > distraction.screenTop) &&
-                        ((playerWindow.screenTop + playerWindow.outerHeight  ) < distraction.screenTop + distraction.outerHeight )
-                    ) 
-                ){
-                    const randomIndex = Math.floor(Math.random()*(stateLoosish.length))
-            
-                    createStatePopups(stateLoosish[randomIndex])
-                    state = 'pause'
+                if(playerWindow){
 
-                    resetWindows()
-                    window.setTimeout(()=>{
-                        buttonRestart.classList.remove('hidden')
-                    }, 2000)
-                } else {
-                    if(level == 1){
-                        if(distraction){
-                            moveDistraction(distraction)
+                    if(
+                        // ON regarde dans la largeur
+                        (
+                            ((playerWindow.screenLeft ) > distraction.screenLeft) &&
+                            ((playerWindow.screenLeft + playerWindow.outerWidth ) < (distraction.screenLeft + distraction.outerWidth) )
+                        ) &&
+                        (
+                            // Dans la hauteur
+                            ((playerWindow.screenTop ) > distraction.screenTop) &&
+                            ((playerWindow.screenTop + playerWindow.outerHeight  ) < distraction.screenTop + distraction.outerHeight )
+                        ) 
+                    ){
+                        // const randomIndex = Math.floor(Math.random()*(stateLoosish.length))
+                        createStatePopups(stateLoosish[nbrTry % stateLoosish.length])
+                        nbrTry += 1
+
+                        state = 'pause'
+
+                        resetWindows()
+                        window.setTimeout(()=>{
+                            buttonRestart.classList.remove('hidden')
+                        }, 2000)
+                    } else {
+                        if(level == 1){
+                            if(distraction){
+                                moveDistraction(distraction)
+                            }
                         }
                     }
                 }
+
             }
             if(state !== 'pause'){
                 playerWindow.moveBy((level + 1), 0)
@@ -226,6 +231,7 @@ function resetWindows(){
 }
 
 function createLevel(){
+    nbrTry = 0
     buttonRestart.classList.add('hidden')
     buttonNext.classList.add('hidden')
     goalWindow = createGoalWindow()

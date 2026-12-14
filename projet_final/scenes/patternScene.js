@@ -12,14 +12,14 @@ let map;
 export function createScene(scene) {
   // Init ialisation of the tools
   const captureCanvas = init();
-  const bodyCanvas = createBody(); 
+  // const bodyCanvas = createBody(); 
 
   initPopupHell();
 
   // Create map for the canvas
-  const map = new THREE.CanvasTexture(bodyCanvas);
+  // const map = new THREE.CanvasTexture(bodyCanvas);
   const mapCapture = new THREE.CanvasTexture(captureCanvas);
-  map.colorSpace = THREE.SRGBColorSpace;
+  // map.colorSpace = THREE.SRGBColorSpace;
   mapCapture.colorSpace = THREE.SRGBColorSpace;
 
   // Set up scene with lights so tht we can sse someting
@@ -171,7 +171,7 @@ export function createScene(scene) {
     material.uniforms.time.value = time
 
     // Update the canvas material 
-    map.needsUpdate = true; 
+    // map.needsUpdate = true; 
     mapCapture.needsUpdate = true; 
   };
 }

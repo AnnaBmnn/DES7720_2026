@@ -228,5 +228,9 @@ TO DO
 J'aime l'idée qu'on ne va pas fermer toutes les fenetres et donc retrouver loose ou win ou sleep ou rest dans ton interface
 
 
-## Test 
+### Test 
 En testannt : recommencer avec u timing va beaucoup trop vite. On va faire afficher un bouton restart ou next level sous une fenêtre
+
+## 14/12/2026 
+
+### Retour en cours 
