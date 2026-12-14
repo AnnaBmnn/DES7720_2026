@@ -279,6 +279,10 @@ Vraiment interessant.
 Comme dit dans les retours, l'utiliser pour donner des instructions. 
 Raed proposait aussi que le rond s'éloigne et revient vers ici, pour montrer le temps qui passe. 
 
+#### Observation 5
+- Au bout d'un moment il arrete de jouer et observe
+* L'intention fonctionne *
+
 
 ### Niveaux suite aux retours
 
@@ -291,5 +295,7 @@ Raed proposait aussi que le rond s'éloigne et revient vers ici, pour montrer le
 Liste de TODO suite aux retours.
 - [ ] Remettre le niveau simple
 - [ ] Mettre les instructions 
-- [ ] Mettre un fond avec les instruction "VA PLUS VITE"
-- [ ] Augmenter les niveaux de + en + vites 
+- [ ] Mettre un fond avec les instruction "VA PLUS VITE" pendant le jeux puis kaléidoscope
+- [ ] Faire les 3 niveaux
+- [ ] Sons
+- [ ] 
