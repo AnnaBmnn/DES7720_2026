@@ -1,6 +1,7 @@
 # DES7720_2026
 
 [Lien vers le projet final](https://annabmnn.github.io/DES7720_2026/projet_final/core/core.html)
+[Lien vers le test](https://annabmnn.github.io/DES7720_2026/#test-avec-raed)
 
 ## TO-DO LISTE
 - [x]   Mettre sur une branche le code des shaders dans le dôme
@@ -298,4 +299,3 @@ Liste de TODO suite aux retours.
 - [ ] Mettre un fond avec les instruction "VA PLUS VITE" pendant le jeux puis kaléidoscope
 - [ ] Faire les 3 niveaux
 - [ ] Sons
-- [ ] 
