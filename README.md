@@ -294,8 +294,10 @@ Raed proposait aussi que le rond s'éloigne et revient vers ici, pour montrer le
 
 #### TO DO
 Liste de TODO suite aux retours.
-- [ ] Remettre le niveau simple
-- [ ] Mettre les instructions 
+- [x] Remettre le niveau simple
+- [x] Mettre les instructions 
 - [ ] Mettre un fond avec les instruction "VA PLUS VITE" pendant le jeux puis kaléidoscope
-- [ ] Faire les 3 niveaux
+- [x] Faire les 3 niveaux
 - [ ] Sons
+- [ ] Dans les distractions, mettre les fenetre de state ouverte
+- [ ] Tester de faire s'éloigner de revenir le dome

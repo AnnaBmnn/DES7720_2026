@@ -12,7 +12,7 @@ const stateLoosish = ['loose', 'sleep', 'rest']
 let buttonRestart = document.querySelector('#restart')
 let buttonNext = document.querySelector('#next')
 
-
+window.playState = state
 
 
 // Set event listeners for the start and stop buttons
@@ -48,10 +48,10 @@ function createDistractionWindow(){
     const randomIndex = Math.floor(Math.random()*(distractions.length))
     let randomTop, randomLeft, randomWidth, randomHeight
     if(level > 0){
-        randomTop = Math.floor(Math.random()*(window.innerHeight)) - 300
-        randomLeft = Math.floor(Math.random()*(window.innerWidth)) - 300
-        randomWidth = Math.floor(Math.random()*(window.innerWidth)) - 200
-        randomHeight= Math.floor(Math.random()*(window.innerHeight)) - 200
+        randomTop = Math.floor(Math.random()*(window.outerHeight)) - 300
+        randomLeft = Math.floor(Math.random()*(window.outerWidth)) - 300
+        randomWidth = Math.floor(Math.random()*(window.outerWidth)) - 200
+        randomHeight= Math.floor(Math.random()*(window.outerHeight)) - 200
     } else {
         randomTop = 200
         randomLeft = 500
@@ -117,7 +117,7 @@ function createGoalWindow(){
     const randomIndex = Math.floor(Math.random()*(distractions.length))
     let windowFeatures
     if(level > 2){
-        windowFeatures = `left=${window.outerWidth - 200},top=${window.innerHeight - 100},width=400,height=300`
+        windowFeatures = `left=${window.outerWidth - 200},top=${window.innerHeight- 100},width=400,height=300`
     }else {
         windowFeatures = `left=${window.outerWidth - 200},top=${window.innerHeight * 0.5 - 100},width=400,height=300`
     }
@@ -138,6 +138,7 @@ function animate() {
                 // COndition pour gagner
                 createStatePopups('win')
                 state = 'pause'
+                window.playState = state
                 level += 1
                 resetWindows()
                 window.setTimeout(()=>{
@@ -166,6 +167,7 @@ function animate() {
                         nbrTry += 1
 
                         state = 'pause'
+                        window.playState = state
 
                         resetWindows()
                         window.setTimeout(()=>{
@@ -261,6 +263,7 @@ function createLevel(){
 
 
     state = 'playing'
+    window.playState = state
 }
 
 function moveDistraction(distraction){

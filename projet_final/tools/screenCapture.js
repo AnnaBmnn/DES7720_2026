@@ -84,9 +84,15 @@ function dumpOptionsInfo() {
 
 
 function step() {
+  console.log(window.playState)
+  if(window.playState == 'playing'){
+    ctx.drawImage(videoBigElem, 0, 0, canvas.width , canvas.height);
+  }else {
     ctx.drawImage(videoBigElem, index, 0, canvas.width , canvas.height);
     index = (index + 1) % canvas.height
+  }
 
-    requestAnimationFrame(step);
+
+  requestAnimationFrame(step);
 }
 requestAnimationFrame(step);
