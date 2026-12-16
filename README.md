@@ -300,3 +300,10 @@ Liste de TODO suite aux retours.
 - [x] Faire les 3 niveaux
 - [ ] Sons
 - [ ] Prendre en compte les fenetres d'états comme des distractions
+
+
+## 16/12/2026
+
+J'ai ajouté les messages motivationnels, j'ai du tourner les image spour les lire dansle bons sens. quand on joue j'hésite en ajouter juste les message ou les message et le fond screen capture
+
+PAIN IS TEMPORARY PRIDE IS FORVER

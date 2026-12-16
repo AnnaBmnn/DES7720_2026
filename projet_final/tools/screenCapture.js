@@ -139,7 +139,7 @@ function step() {
       ctx.drawImage(image.img, image.top, image.left, image.width , image.height);
     }
     if(!intervalForMessage){
-      intervalForMessage = setInterval(addImage, 3000)
+      intervalForMessage = setInterval(addImage, 1000)
       // ctx.clearRect(0, 0, canvas.width, canvas.height);
     }
   }else {
