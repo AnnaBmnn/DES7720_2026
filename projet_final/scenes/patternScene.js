@@ -21,6 +21,7 @@ export function createScene(scene) {
   const mapCapture = new THREE.CanvasTexture(captureCanvas);
   // map.colorSpace = THREE.SRGBColorSpace;
   mapCapture.colorSpace = THREE.SRGBColorSpace;
+  mapCapture.anisotropy = window.renderer.capabilities.getMaxAnisotropy();
 
   // Set up scene with lights so tht we can sse someting
   const key = new THREE.DirectionalLight(0xffffff, 2.5);

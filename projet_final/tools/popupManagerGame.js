@@ -147,7 +147,6 @@ function animate() {
             } 
             // On vérifie si on est dans une distraction
             for(const distraction of windowsDistraction){
-                console.log(playerWindow)
                 if(playerWindow){
 
                     if(

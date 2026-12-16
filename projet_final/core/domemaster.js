@@ -102,8 +102,10 @@ function setCubeSize(side) {
 }
 
 function liveCubeSize(pixels) {
-  const wanted = THREE.MathUtils.ceilPowerOfTwo(Math.max(512, Math.round(pixels / 2)));
-  return Math.min(wanted, renderer.capabilities.maxCubemapSize);
+  // Dome: a 90° cube face covers about half of the fisheye disc.
+  // Dome preview: the 60° perspective camera zooms in, so a face needs ~1.7× the view height.
+  const wanted = THREE.MathUtils.ceilPowerOfTwo(Math.round(mode.value === "dome-preview" ? pixels * 1.75 : pixels / 2));
+  return Math.min(wanted, 4096, renderer.capabilities.maxCubemapSize);
 }
 
 function resize() {
@@ -111,7 +113,7 @@ function resize() {
   const width = Math.max(1, view.clientWidth);
   const height = Math.max(1, view.clientHeight);
   const side = Math.min(width, height);
-  const scale = Number(quality.value);
+  const scale = Number(quality.value) * (window.devicePixelRatio || 1);
   if (mode.value !== "viewport") setCubeSize(liveCubeSize(side * scale));
   renderer.setSize(Math.round((dome ? side : width) * scale), Math.round((dome ? side : height) * scale), false);
   const gl = renderer.getContext();
