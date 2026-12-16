@@ -307,3 +307,5 @@ Liste de TODO suite aux retours.
 J'ai ajouté les messages motivationnels, j'ai du tourner les image spour les lire dansle bons sens. quand on joue j'hésite en ajouter juste les message ou les message et le fond screen capture
 
 PAIN IS TEMPORARY PRIDE IS FORVER
+
+<video src="./assets/video/20261216/01.mp4"  height="500" controls></video>
