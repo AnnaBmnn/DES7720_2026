@@ -309,3 +309,22 @@ J'ai ajouté les messages motivationnels, j'ai du tourner les image spour les li
 PAIN IS TEMPORARY PRIDE IS FORVER
 
 <video src="./assets/video/20261216/01.mp4"  height="500" controls></video>
+
+Je vais encore mettre les sons 
+- FOnd quand on joue
+_ FOnd entre les séances
+- SOns gagné 
+- Sons perdu
+
+
+## 19/12/2026
+
+Pour faire le schéma, j'ai décidé de le faire en 3D sur [threejs Editor](https://threejs.org/editor/). J'ai utilisé des primitive et des materiels et faire une capture d'écran video de la suite d'étape du jeu :
+STRESS -> FRUSTRATION -> JOIE -> STRESS -> FRUSTRATION -> JOIE -> STRESS -> FRUSTRATION -> JOIE -> STRESS -> FRUSTRATION -> JOIE -> STRESS -> FRUSTRATION -> JOIE -> STRESS -> FRUSTRATION -> JOIE -> ENNUIE
+
+<model-viewer
+  src="./assets/models/AnnaBaumannSchema.glb"
+  camera-controls
+  auto-rotate
+  style="width: 100%; height: 500px;">
+</model-viewer>

@@ -22,8 +22,6 @@ const data = {
     "https://www.youtube.com/embed/KPcW2tLj6W0?si=VPaPRsQV5WGU9sh2",
     "https://cracked-games.org/download-grand-theft-auto-v-enhanced-free-download",
     "https://eu.bonjourdrink.co/pages/premiere-commande?fbclid=IwY2xjawWM_txleHRuA2FlbQIxMABwZG9mBWJyaWQRMWtCdTMzbEJMeTRFbG5RUG9zcnRjBmFwcF9pZA81NDE2Mzk0OTM4ODkwMjUAAR_EkJwG8pQDYwA7aUFcH1KS1NKSvi1DErPMWMLNPrfeu7fFjCQ1tnTNFUhhVQ_aem_BxmcP4OZHMWijjeQ_4yM3g&shpxid=64c42a45-480d-47d3-97ba-847f2cbb6012",
-    "https://play.google.com/store/apps/details?id=com.bible.holybible.nkjv.dailyverse",
-    "https://maisonfleursdebach.fr/products/retrouver-votre-forme-1-flacon-de-30ml-fleurs-de-bach"
   ]
 }
 

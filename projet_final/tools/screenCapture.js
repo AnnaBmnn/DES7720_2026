@@ -146,6 +146,7 @@ function step() {
     if(intervalForMessage){
       intervalForMessage = null
       imagesDrawn = []
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
     }
     ctx.drawImage(videoBigElem, index, 0, canvas.width , canvas.height);
     index = (index + 1) % canvas.height
