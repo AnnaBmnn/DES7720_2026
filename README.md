@@ -1,6 +1,6 @@
 # DES7720_2026
 
-[Lien vers le projet final](https://annabmnn.github.io/DES7720_2026/projet_final/core/core.html)
+[Lien vers le projet final](https://annabmnn.github.io/DES7720_2026/projet_final/core/core.html) <br>
 [Lien vers le test](https://annabmnn.github.io/DES7720_2026/#test-avec-raed)
 
 ## TO-DO LISTE
@@ -320,11 +320,7 @@ _ FOnd entre les séances
 ## 19/12/2026
 
 Pour faire le schéma, j'ai décidé de le faire en 3D sur [threejs Editor](https://threejs.org/editor/). J'ai utilisé des primitive et des materiels et faire une capture d'écran video de la suite d'étape du jeu :
-STRESS -> FRUSTRATION -> JOIE -> STRESS -> FRUSTRATION -> JOIE -> STRESS -> FRUSTRATION -> JOIE -> STRESS -> FRUSTRATION -> JOIE -> STRESS -> FRUSTRATION -> JOIE -> STRESS -> FRUSTRATION -> JOIE -> ENNUIE
+STRESS -> FRUSTRATION -> JOIE -> STRESS -> FRUSTRATION -> JOIE -> STRESS -> FRUSTRATION -> JOIE -> STRESS -> FRUSTRATION -> JOIE -> STRESS -> FRUSTRATION -> JOIE -> STRESS -> FRUSTRATION -> JOIE -> ENNUIE ===> MEDITATION CONTEMPLATIVE
 
-<model-viewer
-  src="./assets/models/AnnaBaumannSchema.glb"
-  camera-controls
-  auto-rotate
-  style="width: 100%; height: 500px;">
-</model-viewer>
+
+[Télécharger / voir le modèle 3D](./assets/models/AnnaBaumannSchema.glb)
