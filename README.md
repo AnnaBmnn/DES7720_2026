@@ -1,7 +1,7 @@
 # DES7720_2026
 
 [Lien vers le projet final](https://annabmnn.github.io/DES7720_2026/projet_final/core/core.html) <br>
-[Lien vers le test](https://annabmnn.github.io/DES7720_2026/#test-avec-raed)
+[Lien vers le test](https://annabmnn.github.io/DES7720_2026/#test-avec-raed)<br>
 [Lien vers le schéma](https://annabmnn.github.io/DES7720_2026/#le-schéma)
 
 ## TO-DO LISTE
