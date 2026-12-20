@@ -320,6 +320,7 @@ _ FOnd entre les séances
 ## 19/12/2026
 
 Pour faire le schéma, j'ai décidé de le faire en 3D sur [threejs Editor](https://threejs.org/editor/). J'ai utilisé des primitive et des materiels et faire une capture d'écran video de la suite d'étape du jeu :
+<br>
 STRESS -> FRUSTRATION -> JOIE -> STRESS -> FRUSTRATION -> JOIE -> STRESS -> FRUSTRATION -> JOIE -> STRESS -> FRUSTRATION -> JOIE -> STRESS -> FRUSTRATION -> JOIE -> STRESS -> FRUSTRATION -> JOIE -> ENNUIE ===> MEDITATION CONTEMPLATIVE
 
 
