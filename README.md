@@ -2,6 +2,7 @@
 
 [Lien vers le projet final](https://annabmnn.github.io/DES7720_2026/projet_final/core/core.html) <br>
 [Lien vers le test](https://annabmnn.github.io/DES7720_2026/#test-avec-raed)
+[Lien vers le schéma](https://annabmnn.github.io/DES7720_2026/#le-schéma)
 
 ## TO-DO LISTE
 - [x]   Mettre sur une branche le code des shaders dans le dôme
@@ -324,4 +325,9 @@ Pour faire le schéma, j'ai décidé de le faire en 3D sur [threejs Editor](http
 STRESS -> FRUSTRATION -> JOIE -> STRESS -> FRUSTRATION -> JOIE -> STRESS -> FRUSTRATION -> JOIE -> STRESS -> FRUSTRATION -> JOIE -> STRESS -> FRUSTRATION -> JOIE -> STRESS -> FRUSTRATION -> JOIE -> ENNUIE ===> MEDITATION CONTEMPLATIVE
 
 <br>
-[Télécharger / voir le modèle 3D](./assets/models/AnnaBaumannSchema.glb)
+[Télécharger le modèle 3D](./assets/models/AnnaBaumannSchema.glb)
+[Voir le modèle 3D](https://annabmnn.github.io/DES7720_2026/schema.html)
+
+## Le schéma
+
+<video src="./assets/video/schema.mp4"  height="500" controls></video>
