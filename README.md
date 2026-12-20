@@ -323,5 +323,5 @@ Pour faire le schéma, j'ai décidé de le faire en 3D sur [threejs Editor](http
 <br>
 STRESS -> FRUSTRATION -> JOIE -> STRESS -> FRUSTRATION -> JOIE -> STRESS -> FRUSTRATION -> JOIE -> STRESS -> FRUSTRATION -> JOIE -> STRESS -> FRUSTRATION -> JOIE -> STRESS -> FRUSTRATION -> JOIE -> ENNUIE ===> MEDITATION CONTEMPLATIVE
 
-
+<br>
 [Télécharger / voir le modèle 3D](./assets/models/AnnaBaumannSchema.glb)
