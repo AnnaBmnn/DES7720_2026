@@ -139,6 +139,8 @@ function animate() {
             if(playerWindow.screenLeft > window.outerWidth - 400){
                 // COndition pour gagner
                 createStatePopups('win')
+                window.dispatchEvent(new CustomEvent("win"));
+
                 state = 'pause'
                 window.playState = state
                 level += 1
@@ -163,6 +165,8 @@ function animate() {
                             ((playerWindow.screenTop + playerWindow.outerHeight  ) < distraction.screenTop + distraction.outerHeight )
                         ) 
                     ){
+                        // On envoit l'evenemtn perdu
+                        window.dispatchEvent(new CustomEvent("loose"));
                         // const randomIndex = Math.floor(Math.random()*(stateLoosish.length))
                         createStatePopups(stateLoosish[nbrTry % stateLoosish.length])
                         nbrTry += 1
@@ -250,6 +254,8 @@ function resetWindows(){
 }
 
 function createLevel(){
+    window.dispatchEvent(new CustomEvent("playGame"));
+
     nbrTry = 0
     buttonRestart.classList.add('hidden')
     buttonNext.classList.add('hidden')

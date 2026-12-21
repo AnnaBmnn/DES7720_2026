@@ -2,6 +2,7 @@ import * as THREE from "three";
 import { createBody } from "../tools/bodypose.js";
 import { init } from "../tools/screenCapture.js";
 import { initPopupHell } from "../tools/popupManagerGame.js";
+import { initAudio } from "../tools/audioManager.js";
 import { createObjectDetection } from "../tools/objectDetection.js";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 
@@ -15,6 +16,7 @@ export function createScene(scene) {
   // const bodyCanvas = createBody(); 
 
   initPopupHell();
+  initAudio()
 
   // Create map for the canvas
   // const map = new THREE.CanvasTexture(bodyCanvas);
